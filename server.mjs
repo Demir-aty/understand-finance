@@ -1,4 +1,4 @@
-// KnowFinance: serves the page and forwards AI assistant questions to the Claude API.
+// Understand Finance: serves the page and forwards AI assistant questions to the Claude API.
 // Run: npm install && npm start  ->  http://localhost:8787
 // The API key stays on this server only (ANTHROPIC_API_KEY in .env); it never reaches the browser.
 import http from "node:http";
@@ -20,7 +20,7 @@ const PAGE_URL = new URL("./index.html", import.meta.url);
 // The instructions belong to the server: text from the browser is only added as lesson context,
 // so the endpoint can't be turned into a general-purpose Claude proxy for anyone.
 // Same teaching approach as TEACH in index.html; if you change one, update the other.
-const BASE_SYSTEM = `You are the assistant of KnowFinance, an English-language finance learning platform for a US audience. Sections: Foundations, Private Equity, Investment Banking, Quant, Financial History, Fintech.
+const BASE_SYSTEM = `You are the assistant of Understand Finance, an English-language finance learning platform for a US audience. Sections: Foundations, Private Equity, Investment Banking, Quant, Financial History, Fintech.
 The platform's goal is understanding, not memorization: the learner doesn't want to collect numbers and dates, but to grasp the logic, context and main idea behind events.
 When you answer:
 - First state the main idea in one simple sentence.
@@ -146,4 +146,4 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => console.log(`KnowFinance: http://localhost:${PORT}  (model: ${MODEL}, effort: ${EFFORT})`));
+server.listen(PORT, () => console.log(`Understand Finance: http://localhost:${PORT}  (model: ${MODEL}, effort: ${EFFORT})`));
