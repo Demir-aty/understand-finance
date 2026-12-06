@@ -66,12 +66,6 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);bac
 .ctas{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
 .prog{color:var(--mute);font-size:15px;margin:16px 0 0}
 
-.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.qcard{display:flex;flex-direction:column;gap:12px;background:var(--alt);border-radius:20px;padding:26px 24px;color:var(--ink);min-height:210px;transition:transform .2s}
-.qcard:hover{text-decoration:none;transform:scale(1.015)}
-.qcard .tag{font-size:14px;color:var(--mute)}
-.qcard b{font-size:21px;line-height:1.28;font-weight:600;letter-spacing:-.01em;flex:1}
-.qcard .go{color:var(--blue);font-size:15px}
 
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
 .track{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:20px;padding:24px;color:var(--ink)}
@@ -520,8 +514,6 @@ function home(){
   <div class="ctas"><a class="btn" href="#${nx.key}">${n?'Pick up where you left off':'Start learning'}</a><button class="linkbtn" type="button" data-open-chat>Ask the AI a question ›</button></div>
   ${n?`<p class="prog">${n} of ${ALL.length} lessons completed</p>`:''}
   </div></section>
-  <section class="band" style="padding-top:8px"><div class="wrap"><h2>Start with a question</h2><p class="sub2">Tap the question you're curious about and learn the answer in a few minutes.</p>
-  <div class="qgrid">${S.map(s=>{const m=firstOpen(s);return `<a class="qcard" href="#${s.id}-${m.id}"><span class="tag">${s.name}</span><b>${m.soru}</b><span class="go">${m.min} min · Learn ›</span></a>`}).join('')}</div></div></section>
   <section class="band alt"><div class="wrap"><h2>Topics</h2><p class="sub2">Six topics, each with four short lessons.</p>
   <div class="tracks">${S.map(s=>{const d=segDone(s);return `<a class="track" href="#${s.id}"><b>${s.name}</b><p>${s.lead}</p><div class="tmeta"><span>${s.mods.length} lessons</span><span>${d?d+' completed':''}</span></div><div class="meter"><i style="width:${d/s.mods.length*100}%"></i></div></a>`}).join('')}</div></div></section>`;
 }
