@@ -44,9 +44,6 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);bac
 
 .srch{position:relative;width:min(260px,100%)}
 .srch input{width:100%;height:38px;border-radius:10px;border:0;background:var(--alt);padding:0 14px;font-size:16px}
-.srch.big{width:100%;max-width:560px;margin:30px auto 0}
-.srch.big input{height:54px;border-radius:14px;padding:0 20px;font-size:17px;background:var(--alt);border:1px solid transparent}
-.srch.big input:focus{background:#fff;border-color:var(--blue);outline:0}
 .res{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.14);padding:6px;display:none;max-height:60vh;overflow:auto;text-align:left;z-index:5}
 .res.open{display:block}
 .srch:not(.big) .res{left:auto;width:min(360px,90vw)}
@@ -63,8 +60,6 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);bac
 .hero{padding:76px 0 64px;text-align:center}
 .hero h1{font-size:clamp(40px,6.4vw,68px)}
 .hero .sub{max-width:34ch;margin-left:auto;margin-right:auto}
-.ctas{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
-.prog{color:var(--mute);font-size:15px;margin:16px 0 0}
 
 
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
@@ -155,8 +150,6 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);bac
 .pat td:first-child{font-weight:600;white-space:nowrap}
 
 :root{--cw:clamp(360px,34vw,440px)}
-.linkbtn{background:none;border:0;color:var(--blue);cursor:pointer;font-size:17px;padding:10px 0}
-.linkbtn:hover{text-decoration:underline}
 .fab{position:fixed;right:24px;bottom:24px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 26%,#5cb4ff 0%,#1a8cff 38%,#0071e3 62%,#0057b8 100%);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 7px rgba(0,113,227,.12),0 0 28px rgba(0,113,227,.45),0 10px 24px rgba(0,80,170,.35),inset 0 2px 6px rgba(255,255,255,.35);z-index:25;transition:transform .2s,box-shadow .2s}
 .fab:hover{transform:scale(1.06);box-shadow:0 0 0 9px rgba(0,113,227,.16),0 0 34px rgba(0,113,227,.55),0 12px 28px rgba(0,80,170,.4),inset 0 2px 6px rgba(255,255,255,.35)}
 .fab-tip{position:fixed;right:28px;bottom:104px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(180deg,#3d9dff,#0071e3);color:#fff;font:500 15px/1 inherit;font-family:inherit;padding:12px 16px;border-radius:14px;cursor:pointer;z-index:25;box-shadow:0 8px 24px rgba(0,113,227,.35);animation:tipin .5s .6s both}
@@ -500,19 +493,13 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
 const app=document.getElementById('app');
 const fmt=(v,d=1)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const segDone=s=>s.mods.filter(m=>P.done[s.id+'-'+m.id]).length;
-const total=()=>ALL.filter(x=>P.done[x.key]).length;
-const nextUp=()=>ALL.find(x=>!P.done[x.key]);
 const firstOpen=s=>s.mods.find(m=>!P.done[s.id+'-'+m.id])||s.mods[0];
 const find=k=>ALL.find(x=>x.key===k);
 
 function home(){
-  const n=total(),nx=nextUp()||ALL[0];
   app.innerHTML=`<section class="hero"><div class="wrap narrow">
   <h1>Understand finance.</h1>
   <p class="sub">Every lesson starts with one question and leaves you with an idea that sticks, in just a few minutes.</p>
-  <div class="srch big"><input data-search type="search" placeholder="What do you want to learn? Try leverage, inflation, options" aria-label="What do you want to learn?" autocomplete="off"><div class="res"></div></div>
-  <div class="ctas"><a class="btn" href="#${nx.key}">${n?'Pick up where you left off':'Start learning'}</a><button class="linkbtn" type="button" data-open-chat>Ask the AI a question ›</button></div>
-  ${n?`<p class="prog">${n} of ${ALL.length} lessons completed</p>`:''}
   </div></section>
   <section class="band alt"><div class="wrap"><h2>Topics</h2><p class="sub2">Six topics, each with four short lessons.</p>
   <div class="tracks">${S.map(s=>{const d=segDone(s);return `<a class="track" href="#${s.id}"><b>${s.name}</b><p>${s.lead}</p><div class="tmeta"><span>${s.mods.length} lessons</span><span>${d?d+' completed':''}</span></div><div class="meter"><i style="width:${d/s.mods.length*100}%"></i></div></a>`}).join('')}</div></div></section>`;
