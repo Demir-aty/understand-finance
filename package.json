@@ -1,0 +1,16 @@
+{
+  "name": "knowfinance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finans öğrenme platformu ve Claude API ile çalışan 'AI'a sor' sunucusu",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}
