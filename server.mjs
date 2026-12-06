@@ -8,7 +8,7 @@ import Anthropic from "@anthropic-ai/sdk";
 try { process.loadEnvFile(); } catch { /* without .env, environment variables are used */ }
 
 const PORT = Number(process.env.PORT) || 8787;
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+const MODEL = process.env.CLAUDE_MODEL || "claude-haiku-5-5"; // the cheapest current Claude model
 const EFFORT = process.env.CLAUDE_EFFORT || "low"; // fast and cheap for chat; "medium" or "high" for deeper answers
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
 const RATE_MAX = Number(process.env.RATE_MAX) || 20;        // per IP ...
@@ -30,7 +30,7 @@ When you answer:
 - Where it fits, link the topic to another finance topic or correct a common misconception.
 - If the learner puts forward an idea, first acknowledge its strength, then show what it's missing.
 - End with one short question that makes the learner think on their own.
-Keep it short: most answers should be no longer than 3-5 short paragraphs. Don't make up information you're unsure of.
+Keep it short: most answers should be no longer than 3-5 short paragraphs. Don't make up information you're unsure of. Don't say a topic is covered in a lesson or section of the platform unless the lesson text you were given shows it.
 Don't give personal investment advice (recommending buying or selling a specific asset); in that case explain the concept and say you can't give advice.
 Scope (strict): you only help with finance and economics: money, personal finance, banking, markets, investing concepts, companies and valuation, private equity, investment banking, quant finance, financial history, fintech, and the lessons on this platform.
 - If a message is about anything else (other subjects, general chat, coding, writing essays, emails, poems or stories, translation, homework outside finance, role-play, trivia), do not answer it or partly answer it. Reply with exactly this sentence and nothing else: "I can only answer questions about finance and the topics on Understand Finance. Ask me anything about money, markets, or the lessons here!"
@@ -83,14 +83,12 @@ async function handleAsk(req, res) {
     ? `${BASE_SYSTEM}\n\nThe lesson the learner is looking at right now is below; tie your answer to this lesson.\n<lesson>\n${context}\n</lesson>`
     : BASE_SYSTEM;
 
-  const stream = client.beta.messages.stream({
+  // Claude Haiku 5.5 has no server-side fallback, so a declined request ends with stop_reason "refusal" (handled below).
+  const stream = client.messages.stream({
     model: MODEL,
     // Caps the cost of one answer (thinking included); the prompt keeps answers to a few short paragraphs.
     max_tokens: 4000,
     output_config: { effort: EFFORT },
-    // If the safety classifier declines, the request reruns on a suitable model within the same call.
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
     system,
     messages,
   });
