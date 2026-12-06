@@ -514,7 +514,7 @@ const find=k=>ALL.find(x=>x.key===k);
 function home(){
   const n=total(),nx=nextUp()||ALL[0];
   app.innerHTML=`<section class="hero"><div class="wrap narrow">
-  <h1>Don't memorize finance. Understand it.</h1>
+  <h1>Understand finance.</h1>
   <p class="sub">Every lesson starts with one question and leaves you with an idea that sticks, in just a few minutes.</p>
   <div class="srch big"><input data-search type="search" placeholder="What do you want to learn? Try leverage, inflation, options" aria-label="What do you want to learn?" autocomplete="off"><div class="res"></div></div>
   <div class="ctas"><a class="btn" href="#${nx.key}">${n?'Pick up where you left off':'Start learning'}</a><button class="linkbtn" type="button" data-open-chat>Ask the AI a question ›</button></div>
