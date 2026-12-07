@@ -920,8 +920,8 @@ async function send(text){
 }
 function route(){
   const hh=decodeURIComponent(location.hash.slice(1));
-  // An old #link (shared before real addresses existed) moves to its real address.
-  if(PATH&&hh&&(find(hh)||S.some(y=>y.id===hh))){history.replaceState(null,"",link(hh));}
+  // An old #link (shared before real addresses existed) opens the home page.
+  if(PATH&&hh&&(find(hh)||S.some(y=>y.id===hh))){history.replaceState(null,"","/");}
   const h=PATH?keyFromPath():hh,[sid,...r]=h.split('-'),s=S.find(x=>x.id===sid);
   closeRes();
   const x=s&&r.length?find(h):null;
