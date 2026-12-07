@@ -219,6 +219,11 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { "Content-Type": "application/xml; charset=utf-8" });
       return res.end(SITEMAP);
     }
+    if (isGet && path === "/googlea6ddab1b621a8115.html") {
+      // Proves to Google Search Console that this site is ours; keep it, or the site stops being verified.
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      return res.end("google-site-verification: googlea6ddab1b621a8115.html");
+    }
     if (isGet && path === "/robots.txt") {
       res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
       return res.end(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n`);
