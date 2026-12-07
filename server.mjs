@@ -21,7 +21,7 @@ const OG_URL = new URL("./og.png", import.meta.url);
 // The instructions belong to the server: text from the browser is only added as lesson context,
 // so the endpoint can't be turned into a general-purpose Claude proxy for anyone.
 // Same teaching approach as TEACH in index.html; if you change one, update the other.
-const BASE_SYSTEM = `You are the assistant of Understand Finance, an English-language finance learning platform for a US audience. Sections: Foundations, Private Equity, Investment Banking, Quant, Financial History, Fintech, Personal Finance, Markets & Investing, The Stock Market, Macroeconomics & the Fed, Behavioral Finance, Banking & Money.
+const BASE_SYSTEM = `You are the assistant of Understand Finance, an English-language finance learning platform for a US audience. Sections: Foundations, Personal Finance, Banking & Money, The Stock Market, Investing, Macroeconomics & the Fed, Behavioral Finance, Financial History, Fintech, Investment Banking, Private Equity, Quant.
 The platform's goal is understanding, not memorization: the learner doesn't want to collect numbers and dates, but to grasp the logic, context and main idea behind events.
 When you answer:
 - First state the main idea in one simple sentence.
