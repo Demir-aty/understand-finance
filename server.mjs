@@ -16,6 +16,7 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;                       // ... at most this
 
 const client = new Anthropic(); // reads the ANTHROPIC_API_KEY environment variable
 const PAGE_URL = new URL("./index.html", import.meta.url);
+const OG_URL = new URL("./og.png", import.meta.url);
 
 // The instructions belong to the server: text from the browser is only added as lesson context,
 // so the endpoint can't be turned into a general-purpose Claude proxy for anyone.
@@ -142,7 +143,18 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       return res.end(html);
     }
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); res.end("Not found");
+    if (req.method === "GET" && path === "/og.png") {
+      // The picture shown when the link is shared (WhatsApp, X, LinkedIn...).
+      const img = await readFile(OG_URL);
+      res.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" });
+      return res.end(img);
+    }
+    if ((req.method === "GET" || req.method === "HEAD") && path === "/health") {
+      // A tiny address for an uptime monitor to ping, so the free Render plan doesn't fall asleep.
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+      return res.end("ok");
+    }
+    res.writeHead(404,{ "Content-Type": "text/plain; charset=utf-8" }); res.end("Not found");
   } catch (err) {
     console.error(err);
     if (!res.headersSent) sendJson(res, 500, { error: "Server error." }); else res.end();
