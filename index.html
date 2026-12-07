@@ -832,7 +832,7 @@ const AI_CONFIG={endpoint:document.querySelector('meta[name="fa-api"]')?.content
    GoatCounter (goatcounter.com): privacy-friendly, no cookies, no personal data, so no consent banner is needed.
    It counts page views, lessons completed and how many AI questions are asked (never the question text).
    It runs only on the live site (where the page has an API address), and only once GC_CODE is filled in. */
-const GC_CODE="";
+const GC_CODE="understandfinance";
 const GC_ON=!!GC_CODE&&!!AI_CONFIG.endpoint;
 function gcCount(path,title,event){if(!GC_ON||!window.goatcounter||!window.goatcounter.count)return;try{window.goatcounter.count({path,title,event:!!event})}catch(e){}}
 function gcPage(){const h=decodeURIComponent(location.hash.slice(1)),x=find(h),s=S.find(y=>y.id===h);gcCount("/"+h,x?x.m.t:s?s.name:"Home")}
