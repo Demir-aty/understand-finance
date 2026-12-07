@@ -828,6 +828,15 @@ function lesson(x){
    The answer streams as plain text (text/plain); JSON in the form {"answer": "..."} is accepted too.
    The API key stays on the server only. When the address is empty (the copy published on Claude), Claude answers. */
 const AI_CONFIG={endpoint:document.querySelector('meta[name="fa-api"]')?.content||'',headers:{}};
+/* ===== VISITOR COUNTER =====
+   GoatCounter (goatcounter.com): privacy-friendly, no cookies, no personal data, so no consent banner is needed.
+   It counts page views, lessons completed and how many AI questions are asked (never the question text).
+   It runs only on the live site (where the page has an API address), and only once GC_CODE is filled in. */
+const GC_CODE="";
+const GC_ON=!!GC_CODE&&!!AI_CONFIG.endpoint;
+function gcCount(path,title,event){if(!GC_ON||!window.goatcounter||!window.goatcounter.count)return;try{window.goatcounter.count({path,title,event:!!event})}catch(e){}}
+function gcPage(){const h=decodeURIComponent(location.hash.slice(1)),x=find(h),s=S.find(y=>y.id===h);gcCount("/"+h,x?x.m.t:s?s.name:"Home")}
+if(GC_ON){window.goatcounter={no_onload:true};const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://"+GC_CODE+".goatcounter.com/count";g.onload=gcPage;document.head.appendChild(g)}
 const CH=[];let ctxKey='',ctxOff=false,busy=null,SUGC=[];
 const activeCtx=()=>ctxOff?'':ctxKey;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -892,7 +901,7 @@ function openChat(q){
 function closeChat(){document.body.classList.remove('chat-open');chatEl.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');fab.focus()}
 async function send(text){
   text=text.trim();if(!text||busy)return;
-  CH.push({role:'user',content:text});
+  CH.push({role:'user',content:text});gcCount('ai-question','AI question',true);
   const msgs=[];CH.filter(m=>!m.err&&m.content).slice(-12).forEach(m=>{const l=msgs[msgs.length-1];if(l&&l.role===m.role)l.content+='\n\n'+m.content;else msgs.push({role:m.role,content:m.content})});
   if(msgs[0]?.role==='assistant')msgs.shift();
   const a={role:'assistant',content:''};CH.push(a);drawLog();const lg=document.getElementById('log');lg.scrollTop=lg.scrollHeight;
@@ -910,6 +919,7 @@ function route(){
   else if(s)track(s);
   else home();
   drawCtx();
+  gcPage();
   if(h==='asistan'){history.replaceState(null,'',location.pathname+location.search);openChat()}
   window.scrollTo(0,0);
 }
@@ -944,7 +954,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-ans]');
   if(a){const k=a.dataset.ans,x=find(k);if(P.ans[k]==null){P.ans[k]=+a.dataset.i;save();document.getElementById('q-'+k).innerHTML=quizHTML(k,x.m)}return}
   const nx=e.target.closest('[data-next]');
-  if(nx){const k=nx.dataset.next,x=find(k),next=ALL[ALL.indexOf(x)+1];P.done[k]=1;save();location.hash=next?next.key:'';if(!next)route();return}
+  if(nx){const k=nx.dataset.next,x=find(k),next=ALL[ALL.indexOf(x)+1];P.done[k]=1;save();gcCount('lesson-done','Lesson completed',true);location.hash=next?next.key:'';if(!next)route();return}
   const un=e.target.closest('[data-undo]');
   if(un){delete P.done[un.dataset.undo];save();document.getElementById('pg').innerHTML=pagerHTML(find(un.dataset.undo));return}
   const dc=e.target.closest('[data-discuss]');
