@@ -246,8 +246,8 @@ footer{background:var(--alt);color:var(--mute);font-size:14px;padding:26px 0 110
 <script>
 {
 const S=[
-{id:'temeller',name:'Foundations',c:'#ffffff',lead:`Four ideas every path rests on: the price of time, the gap between profit and cash, what value really is, and why risk gets rewarded.`,mods:[
-{id:'tvm',t:`The time value of money`,s:`Time value`,min:7,
+{id:'temeller',u:'foundations',name:'Foundations',c:'#ffffff',lead:`Four ideas every path rests on: the price of time, the gap between profit and cash, what value really is, and why risk gets rewarded.`,mods:[
+{id:'tvm',u:'time-value-of-money',t:`The time value of money`,s:`Time value`,min:7,
 soru:`Why is money today worth more than the same money tomorrow?`,
 b:`<p>Money in your hand today gives you options: you can invest it, spend it, or grab an opportunity. Money that arrives tomorrow doesn't give you that choice, and it might never arrive at all. So finance converts every future amount into today's terms by subtracting a "cost of waiting." This is called discounting.</p><p>Three things set the cost of waiting: what the money could earn elsewhere (opportunity cost), rising prices (inflation), and the chance the money never shows up (risk). The further away and the more uncertain the cash, the less it is worth today.</p><p>The flip side of the same idea is compounding: because returns earn returns of their own, time turns small differences into big outcomes. Over the long run patience pays; but waiting always has a price.</p>`,
 zincir:[`Money can be used today`,`Waiting means giving up an opportunity`,`Future money gets discounted`,`Distant, uncertain cash is worth less`],
@@ -257,7 +257,7 @@ fikir:`Money is valuable because it gives you options: waiting means giving up a
 dusun:`When interest rates rise, why do shares of tech companies that promise profits far in the future fall more than shares of companies that are profitable today?`,
 k:[`Opportunity cost`,`Discounting`,`Compounding`],
 q:{q:`Interest rates jumped sharply. Whose value today is hit the hardest?`,o:[`A grocery chain that earns most of its revenue this year`,`A startup that plans to turn a profit in 15 years`,`A company sitting on cash`,`A 3-month Treasury bill`],a:1,w:`Discounting is applied once more for every year. The further away the cash, the more a rate rise cuts its value today.`}},
-{id:'tablolar',t:`The gap between profit and cash`,s:`Profit vs cash`,min:8,
+{id:'tablolar',u:'gap-between-profit-and-cash',t:`The gap between profit and cash`,s:`Profit vs cash`,min:8,
 soru:`How can a profitable company go bust?`,
 b:`<p>The three financial statements are three different photos of the same company. The <b>income statement</b> asks "did we create value this period?", the <b>balance sheet</b> asks "what do we own and whom do we owe?", and the <b>cash flow statement</b> asks "did money actually come in?"</p><p>Profit is an accounting opinion; cash is a fact. A company can sell on credit and book the profit right away, but collect the money months later. Meanwhile salaries, rent and loan payments are due today. That's why fast-growing companies can look profitable on paper and still run out of cash.</p><p>The balance sheet shows the balance: everything the company owns was funded either by debt or by the owners' money. The larger the share of debt, the more likely one bad year can topple the company.</p>`,
 zincir:[`A sale is made and profit is booked`,`Collections lag and inventory piles up`,`Cash in the bank runs dry`,`Payments slip and the company is in trouble`],
@@ -267,7 +267,7 @@ fikir:`Profit is an opinion, cash is a fact; understanding a company means under
 dusun:`Why does a fast-growing company need more money the faster it grows?`,
 k:[`Profit and cash`,`Working capital`,`Leverage`],
 q:{q:`A company reported record profit, but its cash melted away. What's the most likely explanation?`,o:[`An accounting error was made`,`Customers haven't paid yet, or inventory has grown`,`The tax rate fell`,`The share price rose`],a:1,w:`Profit is booked at the moment of sale; cash arrives when it's collected. Receivables and inventory in between tie up the cash.`}},
-{id:'degerleme',t:`The logic of valuation`,s:`Valuation`,min:8,
+{id:'degerleme',u:'logic-of-valuation',t:`The logic of valuation`,s:`Valuation`,min:8,
 soru:`When we talk about a company's "value", what are we actually putting a price on?`,
 b:`<p>When you buy a company, you're not buying its buildings or machines; you're buying the cash it will produce in the future. Valuation is estimating what that future cash is worth today. So every valuation is really a story about the future: how much will the company grow, how profitable will it be, and for how long?</p><p>There are two routes. In <b>intrinsic valuation (DCF)</b> you build the story yourself: forecast the cash flows and discount them for risk and time. In <b>relative valuation</b> you look at what the market pays for similar companies: "what multiple of earnings do companies like this sell for?"</p><p>Both have a weak spot. DCF is very sensitive to assumptions; multiples copy the market's mistake if the market as a whole is wrong. As Warren Buffett put it, price is what you pay, value is what you get.</p>`,
 zincir:[`The company produces cash in the future`,`That cash is discounted for risk and time`,`The total gives intrinsic value`,`The gap between price and value is an opportunity or a trap`],
@@ -277,7 +277,7 @@ fikir:`Value is today's worth of the story told about a company's future; price 
 dusun:`Two analysts put very different values on the same company. How can you tell which one is more right?`,
 k:[`Intrinsic value`,`Multiple`,`Assumption`],
 q:{q:`A startup's DCF value doubles when the growth assumption changes slightly. What does this show?`,o:[`The model is broken and shouldn't be used`,`Most of the value rests on the distant future and on assumptions`,`The company is definitely cheap`,`The discount rate doesn't matter`],a:1,w:`For companies producing little cash today, most of the value comes from the distant future, so small changes in assumptions make a big difference.`}},
-{id:'risk',t:`Why is risk rewarded?`,s:`Risk`,min:7,
+{id:'risk',u:'why-is-risk-rewarded',t:`Why is risk rewarded?`,s:`Risk`,min:7,
 soru:`If you want higher returns, why do you have to take more risk?`,
 b:`<p>Nobody takes on risk for free. If an investment is uncertain, people will only buy it at a lower price, and an asset bought cheaper delivers a higher return on average. Return is the fee for putting up with uncertainty.</p><p>But not every risk is rewarded. The risk of a single company going under can be almost eliminated by investing in many different companies; this is called <b>diversification</b>. The market pays no extra return for a risk that can be removed for free. The reward goes to the risk you can't escape: recessions, interest-rate shocks and crises that hit the whole economy.</p><p>That's why holding a single "risky" stock means taking a risk that comes with no promise of extra reward.</p>`,
 zincir:[`Uncertain assets sell cheap`,`Assets bought cheap return more on average`,`Diversifiable risk isn't rewarded`,`Only unavoidable risk earns a reward`],
@@ -287,8 +287,8 @@ fikir:`Return is the fee for bearing uncertainty, but only the uncertainty you c
 dusun:`An employee puts all of their 401(k) savings into their own employer's stock. Which risk are they taking twice?`,
 k:[`Risk premium`,`Diversification`,`Systematic risk`],
 q:{q:`Anna puts all her savings into one stock; Ben puts the same amount into 50 different stocks. Which statement is right?`,o:[`Anna takes more risk, so she can expect a higher return`,`Anna takes extra risk but has no reason to expect extra return for it`,`They take the same risk`,`Ben takes no risk at all`],a:1,w:`Company-specific risk can be removed by diversifying, so the market doesn't reward it. Ben still carries the market's overall risk.`}}]},
-{id:'personal',name:'Personal Finance',c:'#9fd8a8',lead:`The logic of your own money: where it goes, what borrowing really costs, why debt snowballs, and how time and taxes build a retirement.`,mods:[
-{id:'budget',t:`Where your money actually goes`,s:`Budgeting`,min:7,
+{id:'personal',u:'personal-finance',name:'Personal Finance',c:'#9fd8a8',lead:`The logic of your own money: where it goes, what borrowing really costs, why debt snowballs, and how time and taxes build a retirement.`,mods:[
+{id:'budget',u:'where-your-money-actually-goes',t:`Where your money actually goes`,s:`Budgeting`,min:7,
 soru:`Why do people who earn more often feel just as broke?`,
 b:`<p>Most people don't run out of money because they earn too little; they run out because spending quietly rises to meet income. A raise becomes a nicer car, a bigger apartment, more subscriptions. Economists call this <b>lifestyle creep</b>, and it means the gap between what you earn and what you spend, not the size of your paycheck, decides whether you build wealth.</p><p>A budget isn't a diary of what you already spent; it's a decision about what you'll spend before the money arrives. The most reliable version is to <b>pay yourself first</b>: the moment a paycheck lands, a set amount goes to savings automatically, and you live on what's left. Willpower runs out; automation doesn't.</p><p>The first thing that savings should build is an <b>emergency fund</b>, a few months of essential expenses kept somewhere safe and easy to reach, like an FDIC-insured savings account. Its job isn't to earn much; it's to keep a car repair or a layoff from turning into credit card debt.</p>`,
 zincir:[`Income rises`,`Spending rises to match it`,`The gap stays small, so savings don't grow`,`Saving first and automatically breaks the pattern`],
@@ -298,7 +298,7 @@ fikir:`Wealth comes from the gap between what you earn and what you spend; prote
 dusun:`Why might someone earning $60,000 save more than someone earning $150,000?`,
 k:[`Lifestyle creep`,`Pay yourself first`,`Emergency fund`],
 q:{q:`Jordan got a 20% raise but still has nothing saved at the end of each month. What's the most effective fix?`,o:[`Ask for another raise`,`Have a fixed amount moved to savings automatically on payday`,`Track every purchase in a spreadsheet`,`Wait until expenses fall on their own`],a:1,w:`The problem isn't income but spending that grows to fill it. Saving first, automatically, protects the gap before it gets spent.`}},
-{id:'credit',t:`How your credit score works`,s:`Credit scores`,min:7,
+{id:'credit',u:'how-your-credit-score-works',t:`How your credit score works`,s:`Credit scores`,min:7,
 soru:`Why does a three-digit number decide how much borrowing costs you?`,
 b:`<p>When a lender considers you, it can't see your character; it can see your track record. A <b>credit score</b> such as FICO turns your credit report from the three bureaus (Equifax, Experian, TransUnion) into a single estimate of one thing: how likely you are to pay back on time. It's a reputation, written as a number.</p><p>The biggest drivers follow from that question. <b>Paying on time</b> matters most, because past behavior predicts future behavior. Next comes <b>how much of your available credit you're using</b>: maxed-out cards signal stress, even if you pay them. A longer history and a mix of account types help a little; lots of new applications in a short time hurt a little.</p><p>The score matters because lenders price risk. A higher score means a lower interest rate, and on a 30-year mortgage or a car loan that difference adds up to thousands of dollars. Landlords, insurers and some employers look at your credit too.</p>`,
 zincir:[`Lenders can't see trustworthiness directly`,`They look at your repayment record`,`The score summarizes that record as risk`,`Lower risk earns a lower interest rate`],
@@ -308,7 +308,7 @@ fikir:`A credit score is your financial reputation as a number; it's built slowl
 dusun:`Why might a person who has never borrowed at all have a harder time getting a loan than someone with a modest debt they always pay on time?`,
 k:[`FICO score`,`Credit utilization`,`Hard vs soft inquiry`],
 q:{q:`Sam pays every card in full each month but usually runs the balances close to the limit before paying. What's likely hurting Sam's score?`,o:[`Too many on-time payments`,`High credit utilization at the moment the balance is reported`,`Checking the score too often`,`Having too few bank accounts`],a:1,w:`Utilization is measured from the balance the card reports, often before you pay. Balances near the limit look like financial stress, even when they're paid in full.`}},
-{id:'debt',t:`Why debt snowballs`,s:`Debt`,min:7,
+{id:'debt',u:'why-debt-snowballs',t:`Why debt snowballs`,s:`Debt`,min:7,
 soru:`Why is credit card debt so hard to escape once it starts?`,
 b:`<p>Compounding is the engine of investing, and debt is that same engine running in reverse. Credit cards charge high interest, often above 20% a year, and unpaid interest is added to the balance, so next month you pay interest on the interest. A balance left alone doesn't sit still; it grows.</p><p>The <b>minimum payment</b> is designed to keep you current, not to get you out. Paying only the minimum can stretch a modest balance over many years and cost more in interest than the original purchases.</p><p>Not all debt is the same, though. Borrowing to buy something that lasts or grows in value, like a home or an education that raises your income, can make sense. Borrowing at a high rate for things that are gone next month is what drains wealth. To get out, there are two classic methods: the <b>avalanche</b> pays the highest-rate debt first and saves the most money; the <b>snowball</b> pays the smallest balance first and builds momentum through quick wins.</p>`,
 zincir:[`Interest is charged on the balance`,`Unpaid interest joins the balance`,`Interest is charged on the interest`,`Minimum payments barely dent the total`],
@@ -318,7 +318,7 @@ fikir:`High-interest debt is compounding working against you; the faster you sto
 dusun:`Why might paying off a 22% credit card be a better "investment" than putting the same money in the stock market?`,
 k:[`Compound interest`,`Minimum payment`,`Avalanche vs snowball`],
 q:{q:`Pat has $3,000 on a card at 24% and $8,000 on a car loan at 6%, with $500 extra each month. Which plan saves the most interest?`,o:[`Split the extra money evenly`,`Put the extra money toward the car loan because it's bigger`,`Put the extra money toward the credit card first`,`Save it and pay both minimums`],a:2,w:`Every dollar paid toward the 24% card avoids four times as much interest as a dollar toward the 6% loan. Size doesn't matter; the rate does.`}},
-{id:'retirement',t:`Time, taxes and retirement accounts`,s:`Retirement`,min:8,
+{id:'retirement',u:'time-taxes-and-retirement-accounts',t:`Time, taxes and retirement accounts`,s:`Retirement`,min:8,
 soru:`Why do 401(k)s and IRAs make such a big difference over a working life?`,
 b:`<p>Saving for retirement has two powerful allies: <b>time</b> and <b>tax breaks</b>. Time matters because of compounding: money invested in your twenties has decades to grow, so a dollar saved early can end up worth many times a dollar saved late. Starting is worth more than starting big.</p><p>Tax breaks matter because taxes chip away at growth every year. Accounts like a <b>401(k)</b> through your employer and an <b>IRA</b> you open yourself shelter your investments. In a traditional account you get a tax break now and pay tax when you withdraw; in a <b>Roth</b> account you pay tax now and withdrawals in retirement are tax-free. The choice comes down to whether you expect your tax rate to be higher now or later.</p><p>Many employers also offer a <b>match</b>: they add money when you contribute. That's an instant return you can't get anywhere else, which is why the first rule of retirement saving is to contribute at least enough to get the full match. The trade-off is access: taking money out early usually means taxes and penalties, which is deliberate, to keep retirement money for retirement.</p>`,
 zincir:[`Money invested early has longer to compound`,`Tax-sheltered accounts keep more of the growth`,`An employer match adds money instantly`,`Small, early, steady savings grow into a large sum`],
@@ -328,8 +328,8 @@ fikir:`In retirement saving, time does most of the work; tax-advantaged accounts
 dusun:`If you expect to earn much more later in your career, would a Roth or a traditional account make more sense now? Why?`,
 k:[`401(k) and IRA`,`Roth vs traditional`,`Employer match`],
 q:{q:`Your employer matches 401(k) contributions up to 4% of your salary, and you contribute 2%. What are you missing?`,o:[`Nothing, the match is optional`,`Free money: the employer would add more if you contributed up to 4%`,`A lower tax rate in retirement`,`The ability to withdraw early without penalty`],a:1,w:`A match is an immediate, guaranteed return on your contribution. Contributing below the match level leaves part of your pay on the table.`}}]},
-{id:'banking',name:'Banking & Money',c:'#ff9f7a',lead:`What money really is, how banks earn a living, how a loan creates new money, and why even a healthy bank can collapse in a day without trust.`,mods:[
-{id:'money',t:`What money really is`,s:`Money`,min:7,
+{id:'banking',u:'banking-and-money',name:'Banking & Money',c:'#ff9f7a',lead:`What money really is, how banks earn a living, how a loan creates new money, and why even a healthy bank can collapse in a day without trust.`,mods:[
+{id:'money',u:'what-money-really-is',t:`What money really is`,s:`Money`,min:7,
 soru:`Why will a store hand you real goods for a piece of paper, or a number in an app?`,
 b:`<p>A dollar bill has almost no value as paper. It works because everyone expects everyone else to accept it. Money is, at heart, a <b>shared agreement</b>, and it does three jobs: it's a <b>medium of exchange</b> (so you don't have to barter), a <b>unit of account</b> (so prices can be compared) and a <b>store of value</b> (so you can save today and spend later).</p><p>For much of history, money was backed by gold or silver, so people trusted it because it could be swapped for metal. Today's dollar is <b>fiat money</b>: it's backed by no commodity, only by trust in the US government and the Federal Reserve. That trust rests on a few things: the government accepts dollars for taxes, the law makes them legal tender, and the Fed tries to keep their value stable.</p><p>Most money today isn't even cash. The vast majority is <b>bank deposits</b>, numbers on a bank's ledger that you move with cards and transfers. When you "have money in the bank," what you really have is a promise from the bank to pay you dollars when you ask.</p>`,
 zincir:[`Bartering is clumsy`,`People agree on a common money`,`Trust in that agreement gives it value`,`If trust fades, money loses value`],
@@ -339,7 +339,7 @@ fikir:`Money is a shared agreement; its value comes from everyone's trust that o
 dusun:`If a country printed so much money that prices doubled every month, which of money's three jobs would break first, and why?`,
 k:[`Medium of exchange`,`Store of value`,`Fiat money`],
 q:{q:`What mainly gives today's US dollar its value?`,o:[`The gold stored at Fort Knox`,`Trust that it will be accepted, supported by taxes, law and the Fed`,`The cost of printing each bill`,`The number of dollars in circulation being fixed`],a:1,w:`The dollar is fiat money: no commodity stands behind it. It's valuable because people trust it will keep being accepted and keep its value.`}},
-{id:'bankmodel',t:`How banks make money`,s:`Bank business`,min:7,
+{id:'bankmodel',u:'how-banks-make-money',t:`How banks make money`,s:`Bank business`,min:7,
 soru:`If a bank pays you almost nothing on your savings, where does its profit come from?`,
 b:`<p>A bank's core business is simple: it borrows money from depositors and lends it out at a higher rate. If it pays you 1% on your savings and charges 7% on a car loan, the gap, called the <b>net interest margin</b>, is how it earns a living, along with fees.</p><p>The deeper trick is about <b>time</b>. You can withdraw your deposits any day, but the bank lends that money out for years in mortgages and business loans. This is called <b>maturity transformation</b>: borrowing short and lending long. It's useful, because it turns everyone's spare cash into long-term investment in homes and businesses. But it also means a bank never has all its depositors' money sitting in the vault.</p><p>So banking always carries two risks. <b>Credit risk</b>: borrowers might not repay. <b>Liquidity risk</b>: too many depositors might want their money back at once. That's why banks must hold <b>capital</b>, a cushion of their own money that absorbs losses before depositors are hurt, and why regulators watch it closely.</p>`,
 zincir:[`Banks take in deposits that can leave any day`,`They lend them out for years`,`The rate gap pays for the business`,`The time mismatch creates the risk`],
@@ -349,7 +349,7 @@ fikir:`Banks earn the gap between what they pay depositors and what they charge 
 dusun:`Why might rising interest rates help a bank's profits at first, but hurt it if it locked a lot of money into long-term loans at old, low rates?`,
 k:[`Net interest margin`,`Maturity transformation`,`Bank capital`],
 q:{q:`A bank pays 2% on deposits and lends at 6%. What is its main risk if many depositors suddenly withdraw?`,o:[`It will earn too much interest`,`Its money is tied up in long-term loans and can't be handed back quickly`,`Borrowers will repay too early`,`Interest rates will fall to zero`],a:1,w:`Deposits can leave in a day, but loans take years to repay. A rush of withdrawals runs straight into that time mismatch.`}},
-{id:'creation',t:`How a loan creates money`,s:`Money creation`,min:8,
+{id:'creation',u:'how-a-loan-creates-money',t:`How a loan creates money`,s:`Money creation`,min:8,
 soru:`Where does most new money in the economy actually come from?`,
 b:`<p>It's natural to think a bank lends out money that someone else deposited. But in the modern system, the order is mostly reversed: when a bank approves a loan, it simply credits the borrower's account with new deposits. A number appears on the ledger, and that deposit is new money that didn't exist before. <b>Loans create deposits.</b></p><p>The money then spreads. The borrower pays a builder, the builder deposits the payment at another bank, and it keeps circulating. When the loan is repaid, that money disappears again. So most of the money supply is created and destroyed by ordinary bank lending, not by printing presses.</p><p>Banks can't create money without limit, though. Every loan must be backed by enough <b>capital</b>, it must be to a borrower who is likely to repay, and the Fed's interest rate decides how attractive borrowing is. When rates are low and confidence is high, lending and the money supply grow quickly; when rates rise or banks get nervous, lending slows and money creation slows with it.</p>`,
 zincir:[`A bank approves a loan`,`It credits the borrower's account: new money`,`That money flows through the economy`,`Repaying the loan removes it again`],
@@ -359,7 +359,7 @@ fikir:`Most money is born when banks make loans and vanishes when loans are repa
 dusun:`Why might the money supply shrink in a recession even if the Fed doesn't do anything at all?`,
 k:[`Money supply`,`Loans create deposits`,`Capital requirements`],
 q:{q:`A bank approves a new $300,000 mortgage. What happens to the money supply?`,o:[`Nothing; the bank just passed on someone else's savings`,`It grows, because the loan creates a new deposit`,`It shrinks by $300,000`,`Only the Fed can change it`],a:1,w:`Crediting the borrower's account creates a new deposit, which is new money. It will shrink again as the mortgage is paid down.`}},
-{id:'bankrun',t:`Bank runs and deposit insurance`,s:`Bank runs`,min:8,
+{id:'bankrun',u:'bank-runs-and-deposit-insurance',t:`Bank runs and deposit insurance`,s:`Bank runs`,min:8,
 soru:`How can a bank that's doing fine collapse in just a day or two?`,
 b:`<p>Because banks lend out most deposits, no bank can pay everyone back at once. That's fine as long as depositors trust it. But if people start to fear the bank is in trouble, each one has a reason to withdraw first, before the money runs out. Even depositors who think the bank is healthy may join in, because they can't afford to be last. This <b>bank run</b> is a self-fulfilling panic: the fear of failure can cause the failure.</p><p>During the Great Depression, waves of runs closed thousands of US banks and wiped out savers. The answer was <b>deposit insurance</b>: the <b>FDIC</b> guarantees deposits, currently up to $250,000 per depositor at each insured bank for each type of account ownership. If small depositors know they're safe no matter what, they have no reason to run, so the panic never starts.</p><p>Runs haven't vanished, though. In 2023, Silicon Valley Bank failed when depositors, most of them above the insured limit, learned it had large losses on long-term bonds after rates rose. They pulled their money out within hours using their phones. The lesson: insurance calms insured depositors, but trust is still the real foundation of every bank.</p>`,
 zincir:[`Depositors fear the bank is in trouble`,`Each one rushes to withdraw first`,`The bank can't repay everyone at once`,`Fear makes the failure real`],
@@ -369,8 +369,8 @@ fikir:`Because no bank can repay everyone at once, banks run on trust; deposit i
 dusun:`Why does a guarantee that is almost never used still make bank runs much rarer?`,
 k:[`Bank run`,`FDIC insurance`,`Self-fulfilling panic`],
 q:{q:`Why does FDIC deposit insurance prevent most bank runs?`,o:[`It makes banks keep all deposits in cash`,`Insured depositors know they're safe, so they have no reason to rush to withdraw`,`It bans withdrawals during a crisis`,`It guarantees banks never make bad loans`],a:1,w:`A run starts with fear of being last in line. If your deposit is guaranteed, there's nothing to fear, so you don't run, and the panic doesn't spread.`}}]},
-{id:'stockmarket',name:'The Stock Market',c:'#7fd6e0',lead:`How the stock market works as a machine: where buyers meet sellers, what the indexes in the news measure, how to read a price, and why markets fall faster than they rise.`,mods:[
-{id:'exchange',t:`How a stock exchange works`,s:`Exchanges`,min:7,
+{id:'stockmarket',u:'stock-market',name:'The Stock Market',c:'#7fd6e0',lead:`How the stock market works as a machine: where buyers meet sellers, what the indexes in the news measure, how to read a price, and why markets fall faster than they rise.`,mods:[
+{id:'exchange',u:'how-a-stock-exchange-works',t:`How a stock exchange works`,s:`Exchanges`,min:7,
 soru:`When you tap "buy" in an app, who is actually selling you the share?`,
 b:`<p>A stock exchange like the <b>NYSE</b> or <b>Nasdaq</b> is a marketplace where buyers and sellers of shares are matched. Today it's almost entirely electronic: every exchange keeps an <b>order book</b>, a list of who wants to buy at which price and who wants to sell at which price.</p><p>The highest price a buyer is offering is the <b>bid</b>; the lowest price a seller will accept is the <b>ask</b>. The small gap between them is the <b>spread</b>, and it's one of the quiet costs of trading. A trade happens when someone is willing to cross that gap. <b>Market makers</b> stand ready to buy and sell at all times, so you rarely have to wait for a matching person; they earn the spread in return for that service.</p><p>The kind of order you place matters. A <b>market order</b> says "fill me now at whatever the best price is"; it's fast but the price can surprise you when markets move quickly. A <b>limit order</b> says "only at this price or better"; you control the price, but your order might never fill. Behind all of it, the SEC sets the rules so that everyone sees prices and trades on the same terms.</p>`,
 zincir:[`Buyers post bids, sellers post asks`,`The order book lines them up by price`,`A trade happens when someone crosses the spread`,`The last trade becomes the price you see`],
@@ -380,7 +380,7 @@ fikir:`A stock exchange is a giant matching machine; the price you see is just t
 dusun:`Why might the spread be much wider for a tiny, rarely traded company than for a giant like a household-name tech stock?`,
 k:[`Bid and ask`,`Spread`,`Market vs limit order`],
 q:{q:`A stock is jumping around wildly. Rae wants to buy but refuses to pay more than $40. Which order fits?`,o:[`A market order`,`A limit order at $40`,`Any order; they all fill at the same price`,`She can't buy until the price stops moving`],a:1,w:`A limit order caps the price she pays. A market order fills right away, but in a fast market it can fill well above $40.`}},
-{id:'indexes',t:`What the indexes in the news measure`,s:`Indexes`,min:7,
+{id:'indexes',u:'what-the-indexes-in-the-news-measure',t:`What the indexes in the news measure`,s:`Indexes`,min:7,
 soru:`When the news says "the market fell 2% today," what exactly fell?`,
 b:`<p>No one can watch thousands of stocks at once, so we use an <b>index</b>: a single number that tracks a basket of stocks. "The market" in the news usually means one of three.</p><p>The <b>S&amp;P 500</b> follows about 500 large US companies, and each counts according to its total market value. That means the biggest companies move it the most; a handful of giants can make up a large share of the whole index. The <b>Dow Jones Industrial Average</b> follows just 30 large companies, and it's weighted by <b>share price</b>, not company size, so a stock with a high price per share moves it more, even if the company is smaller. The <b>Nasdaq Composite</b> covers the stocks listed on the Nasdaq exchange and leans heavily toward technology.</p><p>So a headline number is a summary, not the whole story. The S&amp;P 500 can rise while most of its stocks fall, if a few of the largest companies rise enough. That's why professionals look at the S&amp;P 500 as the best single gauge of US stocks, and why the Dow, despite its fame, is more of a historical tradition.</p>`,
 zincir:[`Thousands of stocks are too many to follow`,`An index summarizes a basket in one number`,`How it's weighted decides who moves it`,`The headline can hide what most stocks did`],
@@ -390,7 +390,7 @@ fikir:`An index squeezes a whole market into one number, and how it weights its 
 dusun:`If ten giant tech companies make up a large share of the S&P 500, how "diversified" is someone who owns only an S&P 500 fund?`,
 k:[`S&P 500`,`Dow Jones`,`Market-cap vs price weighting`],
 q:{q:`Company A's shares cost $500 each; Company B is twice as big in total value but its shares cost $50. Which one moves the Dow more?`,o:[`Company B, because it's bigger`,`Company A, because the Dow is weighted by share price`,`They move it equally`,`Neither is in the Dow`],a:1,w:`The Dow counts share price, not company size, so a high-priced share has more pull, which is one reason it's a quirky gauge.`}},
-{id:'pe',t:`Reading a stock price: the P/E ratio`,s:`P/E ratio`,min:8,
+{id:'pe',u:'price-to-earnings-ratio',t:`Reading a stock price: the P/E ratio`,s:`P/E ratio`,min:8,
 soru:`Is a $500 stock more expensive than a $20 stock?`,
 b:`<p>Not necessarily. The price of one share tells you almost nothing on its own, because companies divide themselves into very different numbers of shares. What matters is what you get for the price. The most common yardstick is the <b>price-to-earnings ratio (P/E)</b>: the share price divided by the company's profit per share. A P/E of 20 means you pay $20 for every $1 of yearly profit.</p><p>A high P/E means investors are paying a lot for today's profits, usually because they expect those profits to <b>grow</b> fast. A low P/E means the market expects little growth, or sees risk. Neither is good or bad by itself: a high P/E can be justified by real growth or can be a sign of hype, and a low P/E can be a bargain or a <b>value trap</b>, a company that's cheap because its business is shrinking.</p><p>Flip the ratio and you get the <b>earnings yield</b>: a P/E of 20 means earnings are 5% of the price. That's why stocks are often compared with bond yields: when bonds pay more, investors want stocks to be cheaper too.</p>`,
 zincir:[`Share price alone says nothing about value`,`P/E compares price with profit`,`A high P/E bets on future growth`,`Growth that fails to come makes the price fall`],
@@ -400,7 +400,7 @@ fikir:`A stock's price only means something next to what the company earns; the 
 dusun:`Why might a fast-growing young company have a P/E of 80 while an old, steady utility has a P/E of 15, and both be fairly priced?`,
 k:[`Price-to-earnings`,`Growth expectations`,`Value trap`],
 q:{q:`Stock X costs $300 with $15 profit per share; Stock Y costs $40 with $1 profit per share. Which is "cheaper" relative to its earnings?`,o:[`Y, because its price is lower`,`X, with a P/E of 20 versus Y's 40`,`They're the same`,`You can't compare them at all`],a:1,w:`X costs 20 times its profit and Y costs 40 times. The share price itself is irrelevant; what you pay per dollar of profit is what counts.`}},
-{id:'bearmarket',t:`Bull markets, bear markets and crashes`,s:`Bull and bear`,min:8,
+{id:'bearmarket',u:'bull-markets-bear-markets-and-crashes',t:`Bull markets, bear markets and crashes`,s:`Bull and bear`,min:8,
 soru:`Why do markets usually climb slowly but fall fast?`,
 b:`<p>A <b>bull market</b> is a long stretch of rising prices; a <b>bear market</b> is commonly defined as a fall of 20% or more from a peak, and a drop of 10% is called a <b>correction</b>. Rises tend to be gradual, built on growing profits and slowly rising confidence. Falls tend to be sudden, because fear spreads faster than optimism: investors who borrowed have to sell, selling pushes prices down, and lower prices force more selling.</p><p>The math of losses is harsh. If a stock falls 50%, it needs to rise <b>100%</b> just to get back to where it started. That's why big drops take so long to recover from, and why avoiding a total wipeout matters more than catching every rise.</p><p>To slow panics, US exchanges use <b>circuit breakers</b>: if the S&amp;P 500 falls 7% or 13% in a day, trading pauses for 15 minutes; at 20%, it stops for the rest of the day. The pause gives people time to think instead of reacting. Historically, US stocks have recovered from every bear market, but sometimes only after many years, which is why money you need soon shouldn't depend on the stock market.</p>`,
 zincir:[`Confidence builds slowly in a rising market`,`A shock triggers fear and selling`,`Forced selling pushes prices lower, faster`,`Recovery has to climb back a bigger percentage`],
@@ -410,8 +410,8 @@ fikir:`Markets climb on slowly building confidence and fall on fast-spreading fe
 dusun:`Why might someone who stayed invested through a bear market end up better off than someone who sold to "wait until it's safe"?`,
 k:[`Bull vs bear market`,`Correction`,`Circuit breakers`],
 q:{q:`A portfolio drops from $10,000 to $5,000. What gain is needed to get back to $10,000?`,o:[`50%`,`75%`,`100%`,`200%`],a:2,w:`From $5,000, getting back to $10,000 means doubling, which is a 100% gain. Losses and the gains needed to recover them are not symmetric.`}}]},
-{id:'markets',name:'Investing',c:'#a8c8ff',lead:`How to invest your own money: what stocks and bonds give you, why low-cost index funds usually beat the experts, and how to mix assets into a plan you can stick with.`,mods:[
-{id:'stocks',t:`What a stock really is`,s:`Stocks`,min:7,
+{id:'markets',u:'investing',name:'Investing',c:'#a8c8ff',lead:`How to invest your own money: what stocks and bonds give you, why low-cost index funds usually beat the experts, and how to mix assets into a plan you can stick with.`,mods:[
+{id:'stocks',u:'what-a-stock-really-is',t:`What a stock really is`,s:`Stocks`,min:7,
 soru:`What are you actually buying when you buy a stock, and why does its price jump around?`,
 b:`<p>A share of stock is a small slice of ownership in a company. As an owner you have a claim on the company's future profits, paid out as dividends or reinvested to grow the business. Over the long run, a stock's value follows the cash the company can generate.</p><p>In the short run, though, the price reflects <b>expectations</b>. A stock price is the market's current guess about all those future profits, so it moves when the guess changes, not only when profits do. That's why a company can report record earnings and its stock can still fall: the market had expected even more.</p><p>This explains the famous line attributed to Benjamin Graham: in the short run the market is a voting machine, in the long run a weighing machine. Daily moves reflect mood and news; over years, prices tend to follow what the business actually earns.</p>`,
 zincir:[`A share is part ownership of a company`,`Its value comes from future profits`,`The price reflects expectations about those profits`,`Prices move when expectations change`],
@@ -421,7 +421,7 @@ fikir:`A stock is a share of a business's future; its price is the market's curr
 dusun:`Why might a stock fall on the day a company announces its highest profit ever?`,
 k:[`Ownership`,`Expectations`,`Dividends`],
 q:{q:`A company announces a 10% rise in profits, and its stock drops 8% the same day. What's the most likely reason?`,o:[`The market made a mistake`,`Investors had expected a bigger rise, so the result disappointed`,`Rising profits are bad for shareholders`,`The stock was sold by the company itself`],a:1,w:`The price already reflected high expectations. A good result that falls short of what was expected lowers the market's estimate of the future.`}},
-{id:'bonds',t:`How bonds work`,s:`Bonds`,min:7,
+{id:'bonds',u:'how-bonds-work',t:`How bonds work`,s:`Bonds`,min:7,
 soru:`Why do bond prices fall when interest rates rise?`,
 b:`<p>A bond is a loan you make to a government or company. In return you get fixed interest payments and your money back at the end. US <b>Treasury</b> bonds are backed by the federal government; corporate bonds pay more because the company might not pay you back.</p><p>Because a bond's payments are fixed, its price has to adjust when interest rates change. Say you own a bond paying 3% and new bonds start paying 5%. Nobody will pay full price for your 3% bond when they can get 5% elsewhere, so its price falls until its return matches the new rate. When rates fall, the opposite happens and existing bonds become more valuable.</p><p>The longer a bond has left to run, the more its price moves, because it locks in the old rate for more years. This sensitivity is called <b>duration</b>. It's why long-term bonds can lose a lot of value when rates rise quickly, even though they are "safe" in the sense that the government will pay.</p>`,
 zincir:[`A bond's payments are fixed`,`New bonds pay the current rate`,`Old bonds must get cheaper to compete`,`Longer bonds move more`],
@@ -431,7 +431,7 @@ fikir:`A bond's payments are fixed, so its price does the adjusting: when rates 
 dusun:`Why would a bank that bought lots of long-term bonds when rates were low be in trouble if rates rose quickly?`,
 k:[`Treasuries`,`Yield`,`Duration`],
 q:{q:`Interest rates rise sharply. Which bond's price falls the most?`,o:[`A 1-year Treasury`,`A 30-year Treasury`,`A 3-month Treasury bill`,`They all fall by the same amount`],a:1,w:`The 30-year bond locks in the old, lower rate for the longest time, so it has to drop the most to compete with new bonds.`}},
-{id:'index',t:`Why most experts don't beat the market`,s:`Index funds`,min:8,
+{id:'index',u:'why-most-experts-dont-beat-the-market',t:`Why most experts don't beat the market`,s:`Index funds`,min:8,
 soru:`If professional fund managers are so smart, why do most of them fail to beat the market?`,
 b:`<p>Think of the market as the average of all investors. Before costs, for every investor who beats the average, someone else must fall behind it; beating the market is a zero-sum contest. After costs it becomes negative-sum, because active managers charge higher fees and trade more. So the average active dollar must trail the market by roughly its costs.</p><p>Competition makes it harder still. Prices already reflect what thousands of skilled, well-informed professionals know, so finding a stock that's truly mispriced is difficult, and the few who succeed in one period rarely repeat it reliably. Long-term studies keep finding that most actively managed funds fall behind their benchmark over long periods.</p><p>That's the case for <b>index funds</b> and <b>ETFs</b> that simply own the whole market, such as an S&amp;P 500 fund. They don't try to win; they guarantee you the market's return minus a very small fee. Over decades, that low cost and broad diversification often beat the experts.</p>`,
 zincir:[`The market is the average of all investors`,`Beating it is zero-sum before costs`,`Fees and trading make it negative-sum`,`Low-cost index funds capture the average cheaply`],
@@ -441,7 +441,7 @@ fikir:`Since investors as a group can't beat themselves, the surest edge is payi
 dusun:`If everyone switched to index funds, who would make sure stock prices stay sensible?`,
 k:[`Active vs passive`,`Fees`,`Index funds and ETFs`],
 q:{q:`Why does a fund's fee matter so much over 30 years?`,o:[`It doesn't; returns are what matter`,`The fee is taken every year, so its cost compounds just like returns do`,`Higher fees always mean better managers`,`Fees are only charged when the fund makes money`],a:1,w:`A fee comes out every year, so you lose not only the fee but everything it would have earned. Small differences compound into large ones.`}},
-{id:'allocation',t:`Splitting your money: asset allocation`,s:`Asset allocation`,min:7,
+{id:'allocation',u:'splitting-your-money-asset-allocation',t:`Splitting your money: asset allocation`,s:`Asset allocation`,min:7,
 soru:`How should you decide how much to put in stocks, bonds and cash?`,
 b:`<p>Each asset plays a role. <b>Stocks</b> offer the highest long-term growth but can fall sharply. <b>Bonds</b> grow more slowly but are steadier and often hold up when stocks fall. <b>Cash</b> barely grows but is there when you need it. The mix you choose, your asset allocation, drives most of your portfolio's ups and downs.</p><p>The key question is <b>time</b>. Money you won't need for 30 years can ride out several crashes, so it can lean on stocks. Money you need in two years for a house down payment can't afford a 30% drop, so it belongs in safer places. That's why target-date retirement funds start stock-heavy and shift toward bonds as you age.</p><p>The other question is <b>you</b>: a plan only works if you can stick with it in a crash. An allocation that makes you panic and sell at the bottom is worse than a calmer one you can hold. Rebalancing, moving back to your chosen mix every so often, keeps your risk where you set it and makes you sell a bit of what's risen and buy what's fallen.</p>`,
 zincir:[`Each asset trades growth against stability`,`Your time horizon sets how much drop you can wait out`,`Your nerves set how much drop you can stand`,`The mix you can hold through a crash is the right one`],
@@ -451,8 +451,8 @@ fikir:`Your allocation should match when you need the money and how much falling
 dusun:`Why might a 25-year-old and a 60-year-old with the same income need very different portfolios?`,
 k:[`Asset allocation`,`Time horizon`,`Rebalancing`],
 q:{q:`Maya is saving for a house she plans to buy in 18 months. Where does this money most sensibly belong?`,o:[`Mostly in stocks for the highest growth`,`In safe, accessible places like high-yield savings or short-term Treasuries`,`In a single promising stock`,`In a 30-year bond fund`],a:1,w:`With a short horizon, a market drop could leave her short right when she needs the money. Stability matters more than growth here.`}}]},
-{id:'macro',name:'Macroeconomics & the Fed',c:'#ffd27a',lead:`How the whole economy moves: what causes inflation, how the Fed steers with one interest rate, why recessions happen, and how government debt works.`,mods:[
-{id:'inflation',t:`What causes inflation`,s:`Inflation`,min:8,
+{id:'macro',u:'macroeconomics-and-the-fed',name:'Macroeconomics & the Fed',c:'#ffd27a',lead:`How the whole economy moves: what causes inflation, how the Fed steers with one interest rate, why recessions happen, and how government debt works.`,mods:[
+{id:'inflation',u:'what-causes-inflation',t:`What causes inflation`,s:`Inflation`,min:8,
 soru:`What makes prices rise across the whole economy, and why does the Fed want a little inflation?`,
 b:`<p>Inflation is a general rise in prices, which is the same as money losing value. The classic cause is demand outrunning supply: when people and businesses want to spend more than the economy can produce, sellers can raise prices. That can come from a surge of spending, easy credit or government stimulus, or from <b>supply shocks</b> like an oil price spike or broken supply chains that make producing things more expensive.</p><p><b>Expectations</b> matter too. If workers expect prices to rise, they ask for bigger raises; if businesses expect costs to rise, they raise prices in advance. Inflation can feed itself, which is why central banks care so much about keeping expectations anchored.</p><p>The Fed aims for about 2% a year, not zero. A little inflation gives room to cut interest rates in a downturn and avoids <b>deflation</b>, falling prices, which can be worse: people delay buying because things will be cheaper later, debts get heavier in real terms, and the economy can stall.</p>`,
 zincir:[`Spending outruns what the economy can produce`,`Sellers raise prices`,`People expect more inflation and act on it`,`Inflation feeds itself unless expectations are anchored`],
@@ -462,7 +462,7 @@ fikir:`Inflation is too much spending chasing too few goods, amplified by expect
 dusun:`Why might a pandemic that shut down factories and then sent people home with stimulus checks cause inflation?`,
 k:[`Demand and supply`,`Expectations`,`Deflation`],
 q:{q:`Why does the Fed target about 2% inflation instead of zero?`,o:[`Because it can't measure prices precisely`,`A small cushion avoids deflation and leaves room to cut rates in a downturn`,`Because inflation makes everyone richer`,`Because Congress requires exactly 2%`],a:1,w:`Deflation can trap an economy in delayed spending and heavier debts. A low, steady inflation rate keeps a safety margin.`}},
-{id:'fed',t:`How the Fed steers the economy`,s:`The Fed`,min:8,
+{id:'fed',u:'how-the-fed-steers-the-economy',t:`How the Fed steers the economy`,s:`The Fed`,min:8,
 soru:`How can moving one interest rate slow down or speed up the entire economy?`,
 b:`<p>The Federal Reserve has a <b>dual mandate</b> from Congress: maximum employment and stable prices. Its main tool is the <b>federal funds rate</b>, the rate banks charge each other for overnight loans. On its own that rate seems small, but it sets the floor for borrowing costs across the economy.</p><p>When the Fed raises rates, mortgages, car loans, credit cards and business loans get more expensive. People and companies borrow and spend less, saving pays a bit more, stock and home prices tend to cool, and the dollar often strengthens. Less spending eases the pressure on prices. Cutting rates does the opposite and encourages spending and hiring.</p><p>The hard part is <b>timing</b>. Rate changes take many months to fully work through the economy, so the Fed is steering by looking at data that describes the past, much like driving while looking in the rear-view mirror. Move too slowly and inflation takes hold; move too hard and the economy can tip into recession.</p>`,
 zincir:[`The Fed changes its key rate`,`Borrowing costs change across the economy`,`Spending and hiring speed up or slow down`,`Inflation and jobs respond, with a long delay`],
@@ -472,7 +472,7 @@ fikir:`The Fed steers the economy by changing the price of money, but its moves 
 dusun:`Why might the Fed raise rates even though unemployment is low and people seem fine?`,
 k:[`Federal funds rate`,`Dual mandate`,`Policy lags`],
 q:{q:`The Fed raises its key rate. Which is the most likely chain of effects?`,o:[`Loans get cheaper, spending rises, inflation rises`,`Loans get pricier, spending slows, inflation pressure eases`,`Nothing changes until Congress acts`,`Stock prices always rise`],a:1,w:`Higher rates make borrowing more expensive, which cools spending and, over time, the pressure on prices.`}},
-{id:'recession',t:`Why recessions happen`,s:`Recessions`,min:8,
+{id:'recession',u:'why-recessions-happen',t:`Why recessions happen`,s:`Recessions`,min:8,
 soru:`Why does the economy go through booms and recessions instead of growing smoothly?`,
 b:`<p>In an economy, one person's spending is another person's income. That simple fact creates feedback loops. In good times, rising income leads to more spending, which creates more income and more hiring. Confidence rises, banks lend more freely, and borrowing pushes spending higher still.</p><p>The same loop runs in reverse. A shock, such as a financial crisis, a spike in interest rates or a pandemic, makes people and businesses cut back. Less spending means less income for someone else, who cuts back too. Layoffs spread, lenders tighten, and fear of losing a job makes people save instead of spend. A <b>recession</b> is this downward spiral of falling activity across the economy.</p><p>That's why policy leans against the cycle. The Fed cuts rates, and government programs like unemployment insurance automatically pump money in when people lose income, so the fall is softer. Recessions can also clear out weak businesses and bad debts, which is part of how the next expansion starts.</p>`,
 zincir:[`One person's spending is another's income`,`A shock makes people cut back`,`Cuts spread through lost income and jobs`,`Policy tries to break the downward loop`],
@@ -482,7 +482,7 @@ fikir:`Because one person's spending is another's income, economies amplify both
 dusun:`If saving more is wise for each family, why can it make a recession worse when everyone does it at once?`,
 k:[`Business cycle`,`Feedback loops`,`Automatic stabilizers`],
 q:{q:`Why does unemployment insurance help soften a recession for everyone, not just people who lose jobs?`,o:[`It raises taxes on businesses`,`It keeps money flowing to people who would otherwise stop spending, supporting others' income`,`It forces companies to keep hiring`,`It lowers interest rates`],a:1,w:`Laid-off workers keep spending some money, which supports other businesses' income and slows the downward spiral.`}},
-{id:'govdebt',t:`How government debt works`,s:`Government debt`,min:8,
+{id:'govdebt',u:'how-government-debt-works',t:`How government debt works`,s:`Government debt`,min:8,
 soru:`Does government debt work like a household's credit card bill?`,
 b:`<p>Not quite. A family has to repay its debts eventually and can't print money. The US government borrows in dollars, a currency it issues; it rarely pays debt off, instead rolling it over by issuing new <b>Treasuries</b>; and it can tax a growing economy. So the question isn't "can the debt ever be paid back?" but "can the debt keep being carried comfortably?"</p><p>What matters is the debt compared with the economy and the <b>cost of carrying it</b>. If the economy grows faster than the interest rate on the debt, the burden can shrink relative to income even while the dollar amount rises. When interest rates rise above growth, interest payments start crowding out other spending.</p><p>Debt is still not free. Heavy borrowing can push interest rates up for everyone, leave less room to respond to the next crisis, and if investors lose confidence, they demand higher rates. In the extreme, a government that pays its bills by printing money gets inflation instead. Borrowing in a downturn can support the economy; borrowing heavily in good times leaves less room for the bad ones.</p>`,
 zincir:[`The government borrows in its own currency`,`It rolls debt over rather than paying it off`,`The burden depends on growth versus interest`,`Confidence and inflation set the real limits`],
@@ -492,8 +492,8 @@ fikir:`Government debt isn't judged by whether it can be paid off, but by whethe
 dusun:`Why might borrowing a lot during a recession be wiser than borrowing the same amount during a boom?`,
 k:[`Treasuries`,`Debt-to-GDP`,`Interest vs growth`],
 q:{q:`The debt is growing in dollars, but the economy is growing faster than the interest rate on the debt. What's happening to the burden?`,o:[`It's getting much heavier`,`It can stay steady or shrink relative to the size of the economy`,`It must be paid off immediately`,`It has no relationship to growth`],a:1,w:`What matters is debt compared with the economy. If income grows faster than interest costs, the burden can shrink even as the dollar figure rises.`}}]},
-{id:'behavioral',name:'Behavioral Finance',c:'#f7a8c4',lead:`Why smart people make costly money mistakes: fear of losses, following the crowd, overconfidence, and the mental shortcuts that shape every financial choice.`,mods:[
-{id:'loss',t:`Why losses hurt twice as much`,s:`Loss aversion`,min:7,
+{id:'behavioral',u:'behavioral-finance',name:'Behavioral Finance',c:'#f7a8c4',lead:`Why smart people make costly money mistakes: fear of losses, following the crowd, overconfidence, and the mental shortcuts that shape every financial choice.`,mods:[
+{id:'loss',u:'why-losses-hurt-twice-as-much',t:`Why losses hurt twice as much`,s:`Loss aversion`,min:7,
 soru:`Why does losing $100 hurt more than winning $100 feels good?`,
 b:`<p>Psychologists Daniel Kahneman and Amos Tversky found that people feel losses much more strongly than equal gains; by many estimates, about twice as strongly. This <b>loss aversion</b> probably helped our ancestors survive, since losing food could be fatal while extra food was just nice. In investing, it leads us astray.</p><p>One result is the <b>disposition effect</b>: investors sell winning stocks too early to lock in the good feeling, and hold losing stocks too long to avoid admitting the loss. "I'll sell when it gets back to what I paid" ties decisions to a number the market doesn't care about.</p><p>Loss aversion also makes people abandon good plans. A 20% market drop feels like a disaster, so people sell near the bottom to stop the pain, and then miss the recovery. Looking at your portfolio less often can help, because every check is another chance to feel a loss.</p>`,
 zincir:[`Losses feel bigger than equal gains`,`We avoid the pain of realizing losses`,`We hold losers and sell winners`,`Fear makes us sell at the worst time`],
@@ -503,7 +503,7 @@ fikir:`We hate losses more than we love gains, so we hold losers, sell winners a
 dusun:`Why might someone who checks their portfolio daily feel worse, and invest worse, than someone who checks yearly?`,
 k:[`Loss aversion`,`Disposition effect`,`Sunk cost`],
 q:{q:`Lee bought a stock at $50; it's now $30 and the outlook has worsened. Lee says, "I'll sell once it's back to $50." What's the bias?`,o:[`Diversification`,`Anchoring to the purchase price and avoiding the pain of a loss`,`Rational long-term thinking`,`Index investing`],a:1,w:`The $50 is a sunk cost the market ignores. The real question is whether $30 invested here beats the same $30 invested elsewhere.`}},
-{id:'herd',t:`Following the crowd`,s:`Herd behavior`,min:7,
+{id:'herd',u:'following-the-crowd',t:`Following the crowd`,s:`Herd behavior`,min:7,
 soru:`Why do so many people buy near the top and sell near the bottom?`,
 b:`<p>Humans are social; when we're unsure, we look at what others do. In markets, that turns into <b>herding</b>. When prices are rising, everyone around you seems to be getting rich, the stories are exciting, and the fear of missing out (FOMO) pulls in new buyers, which pushes prices higher and makes the story more convincing.</p><p>Herding is reinforced by <b>recency bias</b>: we assume what just happened will keep happening. After years of rising prices, a crash seems impossible; after a crash, recovery seems impossible. So the crowd buys most eagerly after prices have already risen a lot and sells most eagerly after they've already fallen.</p><p>Each step can feel reasonable, which is what makes bubbles so powerful. The defense isn't to always do the opposite of the crowd, but to have a plan written down before emotions run high, and to be most careful exactly when "everyone knows" something.</p>`,
 zincir:[`Rising prices create exciting stories`,`FOMO pulls in more buyers`,`More buying pushes prices higher`,`The cycle reverses into panic selling`],
@@ -513,7 +513,7 @@ fikir:`Crowds turn rising prices into more buying and falling prices into more s
 dusun:`Why is the moment when your friends start talking about an investment often a warning sign rather than a buy signal?`,
 k:[`Herding`,`FOMO`,`Recency bias`],
 q:{q:`A crypto coin has tripled in a month and everyone on social media is talking about it. What's the most sensible reaction?`,o:[`Buy right away before it goes higher`,`Recognize the herd pull and decide based on a plan, not on the excitement`,`Borrow money to buy more`,`Assume it will triple again next month`],a:1,w:`Big recent gains and social buzz are exactly when herding is strongest. A decision should rest on reasons that would still make sense if no one were talking about it.`}},
-{id:'overconfidence',t:`Overconfidence`,s:`Overconfidence`,min:7,
+{id:'overconfidence',u:'overconfidence',t:`Overconfidence`,s:`Overconfidence`,min:7,
 soru:`Why do most investors believe they're better than average?`,
 b:`<p>Most people rate themselves above average at driving, and investors are no different. <b>Overconfidence</b> makes us overestimate how much we know and how accurate our predictions are. In investing, that shows up as trading too much, concentrating money in a few favorite stocks, and underestimating risk.</p><p>Research on individual brokerage accounts found that the investors who traded most tended to earn the least, because every trade has costs and most active trading doesn't add skill. Two other biases feed overconfidence. <b>Hindsight bias</b> makes past events look obvious ("I knew that crash was coming"), so we think the future is more predictable than it is. <b>Self-attribution</b> makes us credit wins to our skill and blame losses on bad luck, so we never learn.</p><p>The cure is humility built into the process: keeping track of your predictions, diversifying instead of betting big on conviction, and asking "what would have to be true for me to be wrong?"</p>`,
 zincir:[`We overrate our knowledge`,`We trade more and concentrate bets`,`Costs and risk pile up`,`Results fall behind a simple, humble plan`],
@@ -523,7 +523,7 @@ fikir:`Overconfidence makes us trade more and diversify less than we should; the
 dusun:`Why might keeping a written record of your past predictions make you a better investor?`,
 k:[`Overconfidence`,`Hindsight bias`,`Self-attribution`],
 q:{q:`After a lucky year picking stocks, Alex quits index funds and starts trading daily. What's the most likely outcome?`,o:[`Steady outperformance thanks to proven skill`,`Higher costs and more mistakes, often trailing the simple index fund`,`No change at all`,`Guaranteed losses every year`],a:1,w:`One good year is weak evidence of skill. Frequent trading adds costs and risk, which usually drags results below a low-cost index fund.`}},
-{id:'mental',t:`Mental shortcuts and nudges`,s:`Mental accounting`,min:7,
+{id:'mental',u:'mental-shortcuts-and-nudges',t:`Mental shortcuts and nudges`,s:`Mental accounting`,min:7,
 soru:`Why do we treat a tax refund differently from a paycheck, even though a dollar is a dollar?`,
 b:`<p>Money is interchangeable, but our minds put it in separate jars. This is <b>mental accounting</b>, a term from economist Richard Thaler. A tax refund or a bonus feels like "fun money" and gets spent freely, while the same amount from a paycheck would be budgeted carefully. Some people even keep savings earning almost nothing while carrying credit card debt at 20%, because the savings are labeled "emergency" and the debt is labeled "spending."</p><p>Other shortcuts shape our choices too. <b>Anchoring</b>: the first number we see, like a "was $200, now $99" tag, sets our sense of a fair price. <b>Framing</b>: "90% fat-free" sounds better than "10% fat." These shortcuts save mental effort but can be used against us.</p><p>They can also be used for us. Making the good choice the default, such as <b>automatic enrollment</b> in a 401(k), dramatically raises how many people save, without forcing anyone. This is the idea of a <b>nudge</b>: since we're going to use shortcuts anyway, design choices so the easy path is the wise one.</p>`,
 zincir:[`We sort money into mental jars`,`Each jar gets different rules`,`Shortcuts like anchoring steer our choices`,`Smart defaults can steer us well`],
@@ -533,8 +533,8 @@ fikir:`Our minds label money and lean on shortcuts; we can't switch that off, bu
 dusun:`Why might a company get far more employees saving for retirement just by changing the sign-up form, without changing the benefit at all?`,
 k:[`Mental accounting`,`Anchoring`,`Nudges and defaults`],
 q:{q:`A company switches its 401(k) from "sign up if you want" to "you're enrolled unless you opt out." What usually happens?`,o:[`Participation barely changes`,`Participation rises sharply, because most people stick with the default`,`Everyone opts out in protest`,`Employees save less`],a:1,w:`People tend to keep whatever the default is. Making saving the default uses that shortcut in their favor.`}}]},
-{id:'tarih',name:'Financial History',c:'#f2c4a0',lead:`Lessons, not dates: why financial ideas were born, why crises resemble each other, and which rule each crisis left behind.`,mods:[
-{id:'voc',t:`The birth of the company`,s:`The joint-stock company`,min:7,
+{id:'tarih',u:'financial-history',name:'Financial History',c:'#f2c4a0',lead:`Lessons, not dates: why financial ideas were born, why crises resemble each other, and which rule each crisis left behind.`,mods:[
+{id:'voc',u:'birth-of-the-company',t:`The birth of the company`,s:`The joint-stock company`,min:7,
 soru:`Why was the share invented, and how did it change the world?`,
 b:`<p>In the early 1600s, sending a trading voyage to Asia was hugely profitable but extremely risky: ships could sink, pirates could attack, a single voyage could take years. For one merchant to stake their fortune on it was madness. The solution was to split the risk among thousands of people.</p><p>The Dutch East India Company (VOC) made this permanent: investors bought small shares of the company, their liability was limited to the money they put in, and they could sell their shares to others in Amsterdam. These three ideas, <b>sharing risk, limited liability and tradable shares</b>, made large, long-lived ventures possible.</p><p>The same innovation also gave birth to speculation: the price of anything that can be traded can break away from its value and inflate on expectations. It's no coincidence that the first bubbles arrived with the first markets.</p>`,
 zincir:[`Big ventures are too risky for one person`,`Risk is split into small shares`,`Shares become tradable`,`Capital grows, and so does speculation`],
@@ -544,7 +544,7 @@ fikir:`The share is an invention that makes big dreams fundable by splitting the
 dusun:`Without limited liability, what kinds of companies couldn't exist today?`,
 k:[`Risk sharing`,`Limited liability`,`Liquidity`],
 q:{q:`How did the principle of limited liability change investors' behavior?`,o:[`Investors began taking less risk`,`Capping losses at the amount invested made it easier for people to join risky ventures`,`It stopped companies from paying tax`,`It banned the sale of shares`],a:1,w:`Once the fear of losing their entire fortune was gone, many people could become partners in big ventures with small stakes.`}},
-{id:'buhran',t:`Anatomy of a crash: 1929`,s:`1929`,min:8,
+{id:'buhran',u:'anatomy-of-a-crash-1929',t:`Anatomy of a crash: 1929`,s:`1929`,min:8,
 soru:`How can a stock-market crash bring down an entire economy for years?`,
 b:`<p>In the 1920s, new technologies (cars, radio, electricity) and the belief that "this time is different" kept pushing prices up. Many investors bought shares with borrowed money. When prices started to fall, lenders demanded more collateral, investors were forced to sell, and the selling pushed prices down further. The decline fed on itself.</p><p>The real disaster came next. People lost faith in banks and pulled their money out, and thousands of banks failed. Credit dried up, companies cut investment and jobs, spending fell and prices dropped. The Federal Reserve kept money tight, which deepened the spiral.</p><p>The crisis left lasting institutions behind: FDIC deposit insurance, the Glass-Steagall separation of commercial and investment banking, and the SEC as the market regulator. The shared idea: financial panic is contagious, and stopping it takes a "lender of last resort" guarantee.</p>`,
 zincir:[`Optimism and borrowed buying inflate prices`,`A fall triggers forced selling`,`Panic spreads to banks and credit dries up`,`The economy shrinks and new rules are born`],
@@ -554,7 +554,7 @@ fikir:`What makes financial crises destructive isn't falling prices but debt and
 dusun:`Why does deposit insurance stop bank panics? And what new risk does it create?`,
 k:[`Leverage`,`Bank run`,`Lender of last resort`],
 q:{q:`What's the basic logic behind creating FDIC deposit insurance after 1929?`,o:[`To increase bank profits`,`To stop people from pulling money out of banks in a panic`,`To push the stock market up`,`To lower interest rates`],a:1,w:`A depositor whose money is guaranteed doesn't run to the bank just because others are withdrawing; the chain of panic is broken at the start.`}},
-{id:'bretton',t:`What gives money its value?`,s:`Monetary systems`,min:8,
+{id:'bretton',u:'what-gives-money-its-value',t:`What gives money its value?`,s:`Monetary systems`,min:8,
 soru:`What does a currency's value rest on: gold, or trust?`,
 b:`<p>After the Second World War, countries set up a system to avoid repeating the currency wars of the 1930s: other currencies were pegged to the dollar, and the dollar was pegged to gold. That meant stability and predictability; trade and growth flourished on that footing.</p><p>But the system had a contradiction built in. As world trade grew, it needed more dollars; as dollars spread around the world, the US's gold was no longer enough to back them. As trust wore down, in 1971 the US stopped converting dollars into gold and the system fell apart.</p><p>Today most currencies aren't pegged to anything. Their value rests on trust in the government that issues them and in the central bank's discipline. High inflation is really a symptom of that trust wearing away.</p>`,
 zincir:[`Fixed exchange rates bring stability`,`A growing world needs more dollars`,`Dollars outgrow gold and trust is shaken`,`The system collapses; currencies rest on trust`],
@@ -564,7 +564,7 @@ fikir:`Money is a measure of trust in a society and its institutions; monetary s
 dusun:`What is the advantage, and the hidden danger, of a country pegging its currency to another currency?`,
 k:[`Fixed exchange rate`,`Trust`,`Monetary discipline`],
 q:{q:`Why did the Bretton Woods system become unsustainable?`,o:[`Because the gold price floated freely`,`Because the dollars the world needed grew beyond what US gold could back`,`Because European countries refused to use dollars`,`Because the IMF was shut down`],a:1,w:`As the system grew it needed more dollars; as dollars multiplied, trust in their gold backing fell. That internal contradiction finally brought the system down.`}},
-{id:'kriz2008',t:`2008: Where the risk was hiding`,s:`2008`,min:9,
+{id:'kriz2008',u:'2008-where-the-risk-was-hiding',t:`2008: Where the risk was hiding`,s:`2008`,min:9,
 soru:`How did mortgages that seemed safe turn into a global crisis?`,
 b:`<p>Instead of keeping mortgages on their own balance sheets, banks began bundling them and selling them to investors. Since the lender no longer carried the risk, it cared less about whether the loan would be repaid. Lending standards loosened, house prices rose, and rising prices made risky loans look safe.</p><p>The bundles turned into increasingly complex products and received high credit ratings. It became unclear who held the risk. When house prices fell, the losses surfaced, but nobody knew who had lost how much. Banks stopped lending to each other; leveraged institutions running on short-term borrowing suddenly found themselves without cash.</p><p>The lesson: risk doesn't disappear, it only moves. When the person making the decision doesn't bear the risk, and nobody can see where the risk is piling up, the system becomes fragile.</p>`,
 zincir:[`The lender sells off the risk`,`Incentives break and lending loosens`,`Risk hides in complex products`,`When prices fall, trust collapses and credit freezes`],
@@ -574,8 +574,8 @@ fikir:`Risk can't be destroyed, only moved; when those who decide don't bear the
 dusun:`Which problem in 2008 could "skin in the game" (decision-makers bearing their own risk) have solved?`,
 k:[`Incentives`,`Securitization`,`Contagion`],
 q:{q:`Why did bundling and selling loans contribute to the crisis?`,o:[`Because it raised interest rates`,`Because the lender not bearing the risk weakened its reason to care about loan quality`,`Because it lowered house prices`,`Because it increased banks' capital`],a:1,w:`When a loan can be sold, the lender escapes the risk of non-payment; that encouraged careless lending.`}}]},
-{id:'fintech',name:'Fintech',c:'#c3a6ff',lead:`What is technology really changing in finance? Networks of trust, who owns the data, ledgers without middlemen, and decisions made by algorithms.`,mods:[
-{id:'odeme',t:`The invisible plumbing of payments`,s:`Payments`,min:7,
+{id:'fintech',u:'fintech',name:'Fintech',c:'#c3a6ff',lead:`What is technology really changing in finance? Networks of trust, who owns the data, ledgers without middlemen, and decisions made by algorithms.`,mods:[
+{id:'odeme',u:'invisible-plumbing-of-payments',t:`The invisible plumbing of payments`,s:`Payments`,min:7,
 soru:`Where does your money go when you tap your card, and why is that system changing?`,
 b:`<p>A card payment happens in two seconds because several institutions trust each other: your bank says "this person has the money," the merchant's bank accepts the payment, and the card network (Visa, Mastercard) sets the rules between them. The small fee on every transaction, mostly the "interchange" fee, is the price of that chain of trust.</p><p>This setup went unchallenged for a long time, because a payment network gets more valuable the more people use it: merchants accept cards because everyone carries one, and everyone carries one because merchants accept them. This <b>network effect</b> makes it hard for new rivals to break in.</p><p>Instant payment systems are changing that balance. In the US, the Federal Reserve's FedNow and the banks' RTP network move money between accounts instantly, and apps like Zelle sit on top of bank rails; abroad, India's UPI and Brazil's Pix have already made instant transfers an everyday habit. When the public sector builds the rails, payments stop being a private network and become a road anyone can use.</p>`,
 zincir:[`A payment is a chain of trust`,`A network grows more valuable as it grows`,`Network effects make competition hard`,`Public infrastructure shifts the balance`],
@@ -585,7 +585,7 @@ fikir:`A payment isn't a technology but a network of trust; whoever controls the
 dusun:`As instant payment systems spread, how will card networks be forced to change their business model?`,
 k:[`Network effect`,`Intermediary`,`Instant payments`],
 q:{q:`What's the main reason a new payment network struggles to grow even if its technology is better?`,o:[`Bans`,`Network effects: merchants won't come without users, and users won't come without merchants`,`High taxes`,`Internet speed`],a:1,w:`Payment networks are two-sided; one side won't join without the other. That's why the existing big networks protect themselves.`}},
-{id:'acik',t:`Who owns the data?`,s:`Open banking`,min:7,
+{id:'acik',u:'who-owns-the-data',t:`Who owns the data?`,s:`Open banking`,min:7,
 soru:`Who should own your bank account data, and why does that question change competition?`,
 b:`<p>One of a bank's biggest advantages is knowing its customer's financial history: income, spending, debts. That knowledge gives it an edge its rivals don't have when selling loans and products. Even if the customer wants to go elsewhere, their history stays with the bank.</p><p>Open banking flips that balance: the data belongs to the customer, and with the customer's permission other companies can access it or start payments through secure connections (APIs). In the US, the CFPB's personal financial data rights rule (known as Section 1033) aims to make this a legal right; today much of the access still runs through data aggregators such as Plaid. Europe started earlier with PSD2.</p><p>The result is that the bank's "walled garden" opens up. An app can show all your accounts on one screen or find you a better loan. Banks either become infrastructure providers in this new order or build platforms of their own.</p>`,
 zincir:[`The bank holds customer data`,`That gives it a competitive edge`,`Rules say the data belongs to the customer`,`Rivals enter and competition rises`],
@@ -595,7 +595,7 @@ fikir:`Competition in finance increasingly depends on who can access the data; o
 dusun:`What do you gain by sharing your data with another company, and what do you put at risk?`,
 k:[`Data ownership`,`API`,`Competition`],
 q:{q:`What is the core economic goal of open banking rules?`,o:[`To increase bank profits`,`To put customer data under the customer's control and increase competition`,`To ban the use of cash`,`To nationalize banks`],a:1,w:`Only the bank having access to the data put rivals at a disadvantage; the rules make that information portable with the customer's permission.`}},
-{id:'kripto',t:`What does blockchain solve?`,s:`Crypto`,min:8,
+{id:'kripto',u:'what-does-blockchain-solve',t:`What does blockchain solve?`,s:`Crypto`,min:8,
 soru:`How can people who don't trust each other agree without a bank in the middle?`,
 b:`<p>A digital file is easy to copy. So the real problem with digital money is stopping the same money from being spent twice. The traditional solution is a middleman: the bank holds the single, trusted ledger showing who has how much.</p><p>Bitcoin's idea is to have thousands of computers keep that ledger together. Records are chained to one another, and rewriting history is made so expensive that it would require taking over most of the network. Trust is moved from an institution to math and economic incentives.</p><p>That comes at a price: it's slower and more expensive than a central system, mistakes can't be undone, and prices are very volatile. So the real question isn't "is blockchain good?" but "for this job, is it worth paying the price of not trusting a middleman?"</p>`,
 zincir:[`Digital money can be copied`,`Usually a single middleman keeps the ledger`,`Blockchain spreads the ledger across a network`,`Trust moves from institutions to incentives, at a price`],
@@ -605,7 +605,7 @@ fikir:`Blockchain replaces trust in a middleman with math and incentives; but th
 dusun:`Why might cryptocurrencies be less attractive in a country where trust in banks is high?`,
 k:[`Trust`,`Double spending`,`Decentralization`],
 q:{q:`What is the core problem Bitcoin tries to solve?`,o:[`Printing money faster`,`Stopping the same money from being spent twice without a central middleman`,`Setting interest rates`,`Cutting taxes`],a:1,w:`For a digital asset that can be copied, preventing double spending requires either a middleman or a shared ledger that is expensive to change.`}},
-{id:'kredi',t:`When algorithms make credit decisions`,s:`Digital lending`,min:8,
+{id:'kredi',u:'when-algorithms-make-credit-decisions',t:`When algorithms make credit decisions`,s:`Digital lending`,min:8,
 soru:`When an algorithm decides who gets credit, what gets better, and what gets riskier?`,
 b:`<p>Lending is at heart a prediction: "Will this person pay the loan back?" Traditional lenders answer it with a credit score such as FICO, built from your credit report at the three bureaus (Equifax, Experian, TransUnion), plus proof of income. That's why young people with a "thin file", gig workers and small businesses get left out.</p><p>Fintech companies try to fill that gap with alternative data such as e-commerce sales or account activity. Machine learning weighs thousands of signals together and decides quickly. "Buy now, pay later" services build credit right into the shopping experience.</p><p>But new risks appear: the reason a model says "no" may be impossible to explain, the model can learn and repeat past biases, and easy credit can push people into debt without them noticing. On top of that, models are usually trained on data from good times; nobody knows how they'll behave in the first serious crisis.</p>`,
 zincir:[`Credit is a prediction of repayment`,`New data makes more people visible`,`Algorithms decide fast and at scale`,`Explainability, bias and crisis risk emerge`],
@@ -615,8 +615,8 @@ fikir:`Better data can make credit more accessible; but unless the decision proc
 dusun:`If an algorithm refuses you credit, should you have the right to know why? Why?`,
 k:[`Alternative data`,`Explainability`,`Model risk`],
 q:{q:`What is the biggest risk for a credit model trained only on data from a boom period?`,o:[`It runs too slowly`,`It has never seen how repayments break down in a recession`,`It rejects too many loans`,`It asks for paper documents`],a:1,w:`The model only knows the good days; when people's behavior changes in a crisis, its predictions can be systematically wrong.`}}]},
-{id:'ib',name:'Investment Banking',c:'#8fd3ff',lead:`The logic of big deals: what banks sell, why companies merge, how value becomes a negotiation, and why companies go public.`,mods:[
-{id:'yapi',t:`What does an investment bank do?`,s:`Its role`,min:7,
+{id:'ib',u:'investment-banking',name:'Investment Banking',c:'#8fd3ff',lead:`The logic of big deals: what banks sell, why companies merge, how value becomes a negotiation, and why companies go public.`,mods:[
+{id:'yapi',u:'what-does-an-investment-bank-do',t:`What does an investment bank do?`,s:`Its role`,min:7,
 soru:`Why do companies pay a bank millions instead of running their own deals?`,
 b:`<p>A company does only a handful of big deals in its lifetime: it buys another company, gets sold, goes public or raises a large loan. An investment bank does these every day. What the bank sells comes down to three things: <b>knowledge</b> (on what terms did similar deals happen?), <b>access</b> (who are the buyers, who are the investors?) and <b>process</b> (running a complex deal on time and in confidence).</p><p>Banks are organized along two axes: industry teams manage the client relationship, and product teams (mergers and acquisitions, equity and debt issuance) handle the technical side of the deal.</p><p>There's also a built-in conflict of interest: the bank mostly gets paid if the deal goes through. Information barriers (once called "Chinese walls"), required by SEC and FINRA rules, try to stop confidential information on the advisory side from reaching the trading desks.</p>`,
 zincir:[`A company does a rare, large deal`,`The bank provides knowledge, access and process`,`The bank earns a fee if the deal closes`,`Rules limit the conflict of interest`],
@@ -626,7 +626,7 @@ fikir:`An investment bank sells experience, a network and trust for big deals th
 dusun:`How might the fact that the bank is only paid if the deal closes affect the advice it gives?`,
 k:[`Advisory`,`Information asymmetry`,`Conflict of interest`],
 q:{q:`Why does a company hire an investment bank for its first acquisition?`,o:[`Because it's legally required`,`For the bank's knowledge from similar deals, its network and its process experience`,`Because the bank must fund the deal`,`For a tax advantage`],a:1,w:`The company does this rarely; the bank does it constantly. The value comes from that gap in knowledge and experience.`}},
-{id:'ma',t:`Mergers and acquisitions`,s:`M&A`,min:8,
+{id:'ma',u:'mergers-and-acquisitions',t:`Mergers and acquisitions`,s:`M&A`,min:8,
 soru:`Why do companies buy other companies, and why do most of these deals fall short of expectations?`,
 b:`<p>The core promise of an acquisition is <b>synergy</b>: two companies are worth more together than apart. Costs are shared, products are sold to each other's customers, a competitor leaves the market. That's why the buyer pays a <b>control premium</b> above the target's market price.</p><p>Here's the problem: the premium is paid today and with certainty, while synergy arrives over years and with uncertainty. Culture clashes, key employees leaving and managers' appetite for growth often eat away the promised value. Research has long shown that a large share of acquisitions don't create value for the buyer's shareholders.</p><p>The sale process is built around this dynamic too: the seller's bank tries to push the premium up by getting several buyers to compete.</p>`,
 zincir:[`The buyer sees synergy`,`So it pays a premium`,`The premium is certain today, synergy uncertain later`,`If integration stumbles, the value stays with the seller`],
@@ -636,7 +636,7 @@ fikir:`In an acquisition the price is certain and the synergy is a promise; a go
 dusun:`Why is the buyer who wins a competitive auction so often the one who "overpaid"?`,
 k:[`Synergy`,`Control premium`,`Winner's curse`],
 q:{q:`The buyer paid a 40% premium, but the expected synergies never came. Who got the value?`,o:[`The buyer's shareholders`,`The target company's former shareholders`,`The investment bank`,`Nobody`],a:1,w:`The selling shareholders took the premium up front; since the synergy never came, the buyer paid more than it got.`}},
-{id:'araclar',t:`Value is a negotiation`,s:`Valuation`,min:7,
+{id:'araclar',u:'value-is-a-negotiation',t:`Value is a negotiation`,s:`Valuation`,min:7,
 soru:`Why is the same company valued with several different methods?`,
 b:`<p>A banker doesn't quote a single price for a company; they put the answers to different questions side by side:</p><ul><li><b>What is the market paying for similar companies right now?</b> Multiples of comparable public companies.</li><li><b>What did similar whole companies sell for in the past?</b> Precedent transactions; usually higher, because they include a control premium.</li><li><b>What is the company worth based on its own cash?</b> DCF.</li><li><b>What is the most a financial buyer would pay?</b> The ceiling price that still hits a target return.</li></ul><p>Put these ranges side by side and a zone for negotiation appears. So valuation is as much a negotiating tool as a calculation: the seller argues for the top of the range, the buyer for the bottom. Value also depends on who's asking: a rival with synergies can pay more than a financial buyer.</p>`,
 zincir:[`Different methods answer different questions`,`Each gives a range`,`The ranges form a common zone`,`The price is negotiated within that zone`],
@@ -646,7 +646,7 @@ fikir:`Value isn't a single number but a range that shifts with the buyer and th
 dusun:`Why might a strategic buyer offer a higher price than a PE fund?`,
 k:[`Valuation range`,`Control premium`,`Strategic vs financial buyer`],
 q:{q:`Why do precedent transactions usually show a higher value than comparable listed companies?`,o:[`Because they're older`,`Because they include the premium paid to take control of the company`,`Because they ignore debt`,`Because of a calculation error`],a:1,w:`A stock-market price is the price of a small stake; to buy the whole company and its control, buyers pay a premium.`}},
-{id:'ipo',t:`Going public (IPO)`,s:`IPO`,min:7,
+{id:'ipo',u:'going-public-ipo',t:`Going public (IPO)`,s:`IPO`,min:7,
 soru:`Why does a company go public, and why is the IPO price so often set a little low?`,
 b:`<p>An IPO opens a company's ownership to thousands of investors. The company raises capital to grow, early backers and funds can turn their stakes into cash, and the company gains visibility. In return it reports every quarter and makes its decisions in full view of the market.</p><p>Pricing is a delicate balance. The underwriter sets the price by gathering demand from large investors, and the price is often deliberately set a bit low: a stock that rises on day one keeps investors happy, protects the company's reputation and makes later offerings easier. The cost falls on the existing owners, who sell their shares cheaper than they could have.</p><p>IPOs come in waves: they multiply when markets are euphoric and nearly stop in times of fear. Companies try to pick the moment when they can get the highest price.</p>`,
 zincir:[`The company wants capital and liquidity`,`The underwriter gathers demand`,`The price is set a little low`,`The day-one pop rewards new investors and costs the old owners`],
@@ -656,8 +656,8 @@ fikir:`An IPO trades capital for transparency; the first price is the start of t
 dusun:`Why do IPOs cluster when markets are near their peak, and what does that mean for investors?`,
 k:[`Liquidity`,`Book building`,`Underpricing`],
 q:{q:`An IPO rose 60% on its first day. What does this mean for the company's existing owners?`,o:[`They sold at the highest possible price`,`They may have sold their shares for less than the market was ready to pay`,`It has no effect`,`The company raised more capital`],a:1,w:`The jump shows demand was far above the offer price; the difference is value that passed from the old owners to the new investors.`}}]},
-{id:'pe',name:'Private Equity',c:'#ff5c8a',lead:`The logic of buying companies and making them worth more: aligning interests, understanding leverage, creating real value and exiting at the right time.`,mods:[
-{id:'fon',t:`How a PE fund works`,s:`Fund structure`,min:7,
+{id:'pe',u:'private-equity',name:'Private Equity',c:'#ff5c8a',lead:`The logic of buying companies and making them worth more: aligning interests, understanding leverage, creating real value and exiting at the right time.`,mods:[
+{id:'fon',u:'how-a-pe-fund-works',t:`How a PE fund works`,s:`Fund structure`,min:7,
 soru:`In a PE fund, whose interests are aligned with what?`,
 b:`<p>Private equity is the business of buying companies with other people's money and making them more valuable. The money comes from long-term investors (LPs) such as pension funds, endowments and sovereign wealth funds; the work is done by the fund manager (GP).</p><p>The heart of this relationship is trust: LPs lock up their money for close to a decade and leave the decisions to the GP. So the structure is built around aligning interests. The GP's real payoff comes not from the fixed fee but from a share of the profits (carried interest), which usually kicks in only after investors have earned a minimum return first. The GP is also expected to put its own money into the fund.</p><p>The long lock-up looks like a weakness, but it's also PE's strength: it can carry out transformations that take years without worrying about daily swings in the stock market.</p>`,
 zincir:[`LPs provide long-term money`,`The GP buys and transforms companies`,`The GP takes a share of profits, but LPs earn first`,`Everyone wants value to be created`],
@@ -667,7 +667,7 @@ fikir:`PE is a contract that brings long-term patience together with managers wh
 dusun:`As a fund gets bigger, how might the fixed management fee change the GP's behavior?`,
 k:[`GP and LP`,`Carried interest`,`Alignment of interests`],
 q:{q:`Why is carried interest seen as a better incentive than the management fee?`,o:[`Because it's paid more regularly`,`Because the GP only earns it when it creates value for investors`,`Because it's tax-free`,`Because LPs don't pay it`],a:1,w:`A share of profits ties the GP's payoff to the investors' gains; a fee is paid no matter what the outcome.`}},
-{id:'lbo',t:`Leveraged buyouts (LBO)`,s:`LBO`,min:10,tool:'lbo',
+{id:'lbo',u:'leveraged-buyouts-lbo',t:`Leveraged buyouts (LBO)`,s:`LBO`,min:10,tool:'lbo',
 soru:`Why does debt magnify an investment's return, and why does it raise the risk?`,
 b:`<p>Think of a house: you buy a $500,000 home, putting in $100,000 of your own and borrowing $400,000. If the house rises to $600,000, its value is up 20%, but your money has gone from $100,000 to $200,000: it has doubled. An LBO follows the same logic: the company is bought largely with debt, and the entire gain in value goes to the small slice of equity.</p><p>Debt isn't only a magnifier; it's also a tool for discipline. Because the company has to pay interest and principal every year, management has no room for waste. As the debt is paid down, the owners' stake grows even if the company's value doesn't rise at all.</p><p>The magnifier works both ways: if the house falls 20%, your $100,000 is wiped out completely. That's why good LBO candidates are companies with steady cash flow that can survive a bad year. Change the debt level and the exit multiple in the model below and see it for yourself.</p>`,
 zincir:[`The company is bought mostly with debt`,`The company's cash pays down the debt`,`The gain in value goes to the small equity slice`,`But a fall wipes out the equity just as fast`],
@@ -677,7 +677,7 @@ fikir:`Leverage is a magnifying glass: it makes a good investment great and a ba
 dusun:`Why do leveraged buyouts slow down when interest rates rise?`,
 k:[`Leverage`,`Equity`,`Debt discipline`],
 q:{q:`The same company is bought twice at the same price: once with 30% debt, once with 70% debt. If the company's value rises, what happens?`,o:[`Both investments earn the same return`,`The 70%-debt deal earns more; but if the value had fallen, its loss would have been bigger too`,`The 30%-debt deal always earns more`,`The debt level doesn't affect the return`],a:1,w:`The same gain in value is split over a smaller slice of equity, so it multiplies; the same logic magnifies the loss in a downturn.`}},
-{id:'dd',t:`How value is created`,s:`Value creation`,min:8,
+{id:'dd',u:'how-value-is-created',t:`How value is created`,s:`Value creation`,min:8,
 soru:`How does a fund actually make the company it bought more valuable?`,
 b:`<p>Buying a company is easy; the hard part is selling it for more than you paid. There are three ways to do that, and good funds know from the start which one they're counting on.</p><ul><li><b>Operational improvement:</b> fixing pricing, cutting costs, strengthening the sales team. The most lasting value comes from here.</li><li><b>Growth and add-ons:</b> bolting smaller rivals onto a platform company (buy-and-build). Small companies are usually bought cheaper, while the larger, more professional group sells at a higher price.</li><li><b>Price and timing:</b> buying cheap and selling in a good market. This is the route you control the least.</li></ul><p>That's why the review before a purchase (due diligence) isn't a checklist but an interrogation: "Where will the value in this company come from, and what could sink me?"</p>`,
 zincir:[`A value-creation thesis is built`,`Diligence tests the thesis`,`The plan is executed after the purchase`,`The stronger company sells at a higher value`],
@@ -687,7 +687,7 @@ fikir:`Lasting returns come from genuinely making the company better; debt and p
 dusun:`In what kind of company does a fund find the most room for operational improvement?`,
 k:[`Value-creation thesis`,`Due diligence`,`Buy-and-build`],
 q:{q:`What is the logic by which a buy-and-build strategy aims to create value?`,o:[`To be able to borrow more`,`To collect small companies cheaply and build a more valuable larger whole`,`To avoid taxes`,`To shut the company down faster`],a:1,w:`The pieces are bought one by one at low multiples; the combined group, now with scale, is valued by the market at a higher multiple.`}},
-{id:'cikis',t:`Exits and measuring success`,s:`Exit`,min:7,
+{id:'cikis',u:'exits-and-measuring-success',t:`Exits and measuring success`,s:`Exit`,min:7,
 soru:`Is an investment's success measured by how much you made, or by how fast you made it?`,
 b:`<p>In PE, every investment is bought with the day of its sale in mind, because the fund has a limited life and investors want their money back. The exit can be a sale to a strategic buyer, a sale to another fund, or an IPO.</p><p>There are two separate ways to measure success. <b>MOIC</b> asks "how many times did I multiply my money?" and ignores time. <b>IRR</b> asks "how fast did I grow the money each year?" and rewards speed. Doubling your money in two years is far better than doubling it in ten; but a small gain made quickly can create less wealth than a large gain made slowly.</p><p>This tension shapes behavior too: a manager focused on IRR may want to sell early, while one focused on total gain stays patient.</p>`,
 zincir:[`The fund has a limited life`,`Every investment is bought with an exit plan`,`Success is measured by both size and speed`,`The chosen yardstick drives decisions`],
@@ -697,8 +697,8 @@ fikir:`A good investment makes money both big and fast; IRR and MOIC measure tho
 dusun:`Why might a fund manager want to sell a company that's doing well early rather than wait?`,
 k:[`Exit`,`IRR`,`MOIC`],
 q:{q:`Investment A returned 1.3x in 1 year; investment B returned 3x in 6 years. Which statement is right?`,o:[`A has the higher annual return, but B created more wealth for the investor`,`B is better in every way`,`A is better in every way`,`They're equal`],a:0,w:`A grew 30% a year; B grew about 20% a year but tripled the money. Which is better depends on what the money returned from A can earn in the following years.`}}]},
-{id:'quant',name:'Quant',c:'#7ee0b5',lead:`Ways to think about uncertainty: probability, the logic of options, portfolio thinking, and not fooling yourself with past data.`,mods:[
-{id:'olasilik',t:`Thinking about uncertainty`,s:`Uncertainty`,min:8,
+{id:'quant',u:'quant',name:'Quant',c:'#7ee0b5',lead:`Ways to think about uncertainty: probability, the logic of options, portfolio thinking, and not fooling yourself with past data.`,mods:[
+{id:'olasilik',u:'thinking-about-uncertainty',t:`Thinking about uncertainty`,s:`Uncertainty`,min:8,
 soru:`Why do "rare" events happen in markets more often than expected?`,
 b:`<p>The first lesson of quant finance is this: we can't know the future, but we can think about possible futures and how likely they are. Models usually assume returns follow a bell curve (the normal distribution), because the math is easy.</p><p>Real markets don't behave that way. People copy each other, those who invest with borrowed money are all forced to sell at the same bad moment, and panic feeds on itself. That's why big crashes happen far more often than the bell curve says is "almost impossible." This is called a <b>fat tail</b>.</p><p>The practical lesson: what matters about a risk is its worst case more than its average. The question isn't "how much do I lose on a normal day?" but "will I still be standing on a bad day?"</p>`,
 zincir:[`Models assume a bell curve`,`In reality people move together`,`Panic and leverage amplify moves`,`Extreme events happen more often than expected`],
@@ -708,7 +708,7 @@ fikir:`A model is a map and the market is the territory; the most dangerous plac
 dusun:`If everyone uses the same risk model, why might it increase risk in a crisis instead of reducing it?`,
 k:[`Probability`,`Fat tail`,`Model risk`],
 q:{q:`A risk model said "this loss happens once in 1,000 years"; it happened twice in 10 years. What's the most reasonable conclusion?`,o:[`It was a very unlucky period`,`The model underestimates how often extreme events occur`,`The model is right; the market broke`,`There's an error in the data`],a:1,w:`Misses like this point less to bad luck and more to the bell-curve assumption failing to capture the fat tails of real markets.`}},
-{id:'opsiyon',t:`Options: the price of a right`,s:`Options`,min:10,tool:'bs',
+{id:'opsiyon',u:'options-the-price-of-a-right',t:`Options: the price of a right`,s:`Options`,min:10,tool:'bs',
 soru:`Why does uncertainty make an option more valuable?`,
 b:`<p>An option is a right, not an obligation: the right to buy (call) or sell (put) at a set price. That small difference changes everything. If things go well, you use your right; if they go badly, you don't, and your loss is capped at the premium you paid.</p><p>Because of this asymmetry, uncertainty is the option holder's friend. The more sharply the price can move, the bigger the chance of a large gain, while on the bad side the loss is already capped. That's why both calls and puts gain value as expected volatility rises. Time works in a similar way: the longer the maturity, the more possible scenarios.</p><p>The key idea of the Black–Scholes model is that an option can be continuously replicated with the stock and borrowing, so its price can be calculated without depending on anyone's market forecast. Its assumptions aren't realistic, but it gave the market a common language. Raise the volatility in the calculator below and watch how the option values change.</p>`,
 zincir:[`An option is a right, not an obligation`,`Upside open, downside capped`,`Uncertainty raises the chance of a big gain`,`Volatility and time make the option more valuable`],
@@ -718,7 +718,7 @@ fikir:`An option is a right that caps the loss and leaves the gain open; that's 
 dusun:`Why might stock options for founders and executives push a company toward riskier decisions?`,
 k:[`Asymmetry`,`Volatility`,`Replication`],
 q:{q:`All else equal, if a stock's expected volatility rises, what happens to the value of a put option?`,o:[`It rises`,`It falls`,`It doesn't change`,`It goes to zero`],a:0,w:`A put is also a right: the chance of a sharp fall raises the gain, while on a sharp rise the loss is still capped at the premium. Volatility makes both calls and puts more valuable.`}},
-{id:'portfoy',t:`Portfolio thinking`,s:`Portfolio`,min:8,
+{id:'portfoy',u:'portfolio-thinking',t:`Portfolio thinking`,s:`Portfolio`,min:8,
 soru:`Why can combining two risky assets lower the total risk?`,
 b:`<p>Picture an umbrella seller and an ice-cream seller. Both depend on the weather and are risky on their own. But if you own both, one earns on rainy days and the other on sunny days, and your income becomes much steadier. That's Markowitz's core idea: you should judge an asset not on its own, but by how it moves with the rest of the portfolio.</p><p>So what matters isn't each asset's own risk but the <b>correlation</b> between them. Assets that don't move together smooth out each other's swings; the same return comes with less risk.</p><p>CAPM takes this logic one step further: since risk can be reduced by diversifying, an asset's expected return should depend only on its tendency to move with the market (beta). The Sharpe ratio judges a strategy by asking "how much did you earn per unit of risk taken?"</p>`,
 zincir:[`Each asset is risky on its own`,`Assets earn at different times`,`Their swings offset each other`,`The same return comes with less risk`],
@@ -728,7 +728,7 @@ fikir:`An investment's risk is measured not by how much it swings on its own, bu
 dusun:`In a crisis almost every asset falls together. What does that say about the value of diversification?`,
 k:[`Correlation`,`Beta`,`Sharpe ratio`],
 q:{q:`Why might it make sense to add an asset with a low expected return that moves opposite to stocks?`,o:[`Because its return is high`,`Because it steadies the portfolio in bad times and lowers total risk`,`Because it has no risk`,`Because it gives a tax advantage`],a:1,w:`An asset that gains while stocks fall reduces the portfolio's overall swings; weak on its own, it's valuable inside the portfolio.`}},
-{id:'backtest',t:`Fooling yourself with the past`,s:`Backtesting`,min:8,
+{id:'backtest',u:'fooling-yourself-with-the-past',t:`Fooling yourself with the past`,s:`Backtesting`,min:8,
 soru:`Why might a strategy that worked perfectly in the past fail in the future?`,
 b:`<p>Testing a strategy idea on historical data (backtesting) is essential, but dangerous. Try enough rules and you'll always find one that fits random patterns in the past perfectly. That rule explains the past but doesn't predict the future; this is called <b>overfitting</b>.</p><p>Other traps create the same illusion: using information that wasn't yet known on that day, dropping bankrupt companies from the data and testing only on the survivors, ignoring trading costs.</p><p>The market also corrects itself: as a working pattern spreads, everyone uses it and the return disappears. That's why good quants look for an economic answer to "why should this work?": is it someone's behavioral mistake, payment for bearing a risk, or just luck?</p>`,
 zincir:[`Many rules are tried`,`Some fit the past by coincidence`,`The shiniest one is picked`,`The coincidence doesn't repeat in the future`],
@@ -757,6 +757,14 @@ const fmt=(v,d=1)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFrac
 const segDone=s=>s.mods.filter(m=>P.done[s.id+'-'+m.id]).length;
 const firstOpen=s=>s.mods.find(m=>!P.done[s.id+'-'+m.id])||s.mods[0];
 const find=k=>ALL.find(x=>x.key===k);
+/* ===== ADDRESSES =====
+   On the live site every topic and lesson has a real address (/investing/how-bonds-work) that Google can index;
+   server.mjs serves the right page for each one. In the copy on Claude (no server) links stay as #ids.
+   The u: fields in S are those addresses: don't change them once published, or shared links and search results break. */
+const PATH=!!document.querySelector('meta[name="fa-api"]')?.content;
+function link(k){if(!PATH)return "#"+k;if(!k)return "/";const x=find(k);if(x)return "/"+x.s.u+"/"+x.m.u;const s=S.find(y=>y.id===k);return s?"/"+s.u:"/"}
+function keyFromPath(){const p=location.pathname.split("/").filter(Boolean);const s=S.find(y=>y.u===p[0]);if(!s)return "";if(!p[1])return s.id;const m=s.mods.find(y=>y.u===p[1]);return m?s.id+"-"+m.id:s.id}
+function go(k){if(PATH){if(link(k)!==location.pathname)history.pushState(null,"",link(k));route()}else if(location.hash.slice(1)===k)route();else location.hash=k}
 
 function home(){
   app.innerHTML=`<section class="hero"><div class="wrap narrow">
@@ -764,24 +772,24 @@ function home(){
   <p class="sub">Every lesson starts with one question and leaves you with an idea that sticks, in just a few minutes.</p>
   </div></section>
   <section class="band alt"><div class="wrap"><h2>Topics</h2><p class="sub2">Twelve topics, each with four short lessons.</p>
-  <div class="tracks">${S.map(s=>{const d=segDone(s);return `<a class="track" href="#${s.id}"><b>${s.name}</b><p>${s.lead}</p><div class="tmeta"><span>${s.mods.length} lessons</span><span>${d?d+' completed':''}</span></div><div class="meter"><i style="width:${d/s.mods.length*100}%"></i></div></a>`}).join('')}</div></div></section>`;
+  <div class="tracks">${S.map(s=>{const d=segDone(s);return `<a class="track" href="${link(s.id)}"><b>${s.name}</b><p>${s.lead}</p><div class="tmeta"><span>${s.mods.length} lessons</span><span>${d?d+' completed':''}</span></div><div class="meter"><i style="width:${d/s.mods.length*100}%"></i></div></a>`}).join('')}</div></div></section>`;
 }
 
 function track(s){
   const d=segDone(s),f=firstOpen(s);
   const pat=s.id==='tarih'?`<div class="pat"><h2>The common pattern of crises</h2><p class="sub2">Economists Hyman Minsky and Charles Kindleberger showed that bubbles pass through the same stages: long stability encourages risk-taking, and too much risk breeds instability.</p><div class="scroll"><table class="stack"><thead><tr><th>Stage</th>${PAT.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${PAT.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:'';
   app.innerHTML=`<section class="lesson"><div class="wrap narrow">
-  <a class="back" href="#">‹ All topics</a>
+  <a class="back" href="${link('')}">‹ All topics</a>
   <h1>${s.name}</h1><p class="sub">${s.lead}</p>
   <div class="tprog"><div class="meter"><i style="width:${d/s.mods.length*100}%"></i></div><span>${d} of ${s.mods.length} lessons</span></div>
-  <ol class="lessons">${s.mods.map((m,i)=>{const k=s.id+'-'+m.id,ok=P.done[k];return `<li><a href="#${k}"><span class="num ${ok?'ok':''}">${ok?'✓':i+1}</span><span class="lt"><b>${m.t}</b><span>${m.soru}</span></span><span class="dur">${m.min} min</span></a></li>`}).join('')}</ol>
-  <a class="btn" href="#${s.id}-${f.id}">${d?'Continue':'Start the first lesson'}</a>
+  <ol class="lessons">${s.mods.map((m,i)=>{const k=s.id+'-'+m.id,ok=P.done[k];return `<li><a href="${link(k)}"><span class="num ${ok?'ok':''}">${ok?'✓':i+1}</span><span class="lt"><b>${m.t}</b><span>${m.soru}</span></span><span class="dur">${m.min} min</span></a></li>`}).join('')}</ol>
+  <a class="btn" href="${link(s.id+'-'+f.id)}">${d?'Continue':'Start the first lesson'}</a>
   ${pat}</div></section>`;
 }
 
 const quizHTML=(key,m)=>{const a=P.ans[key];return `<h3>${m.q.q}</h3><div class="opts">${m.q.o.map((o,i)=>`<button type="button" data-ans="${key}" data-i="${i}" ${a!=null?'disabled':''} class="${a!=null&&i===m.q.a?'right':a===i?'wrong':''}">${o}</button>`).join('')}</div>${a!=null?`<p class="why">${a===m.q.a?'Correct. ':''}${m.q.w}</p>`:''}`};
 const pagerHTML=x=>{const idx=ALL.indexOf(x),prev=ALL[idx-1],next=ALL[idx+1];
-  return `${prev?`<a class="prev" href="#${prev.key}">‹ ${prev.m.t}</a>`:'<span></span>'}<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${P.done[x.key]?`<span class="done">✓ Completed <button type="button" data-undo="${x.key}">Undo</button></span>`:''}<button class="btn" type="button" data-next="${x.key}">${next?(P.done[x.key]?'Next lesson':'Complete and continue'):(P.done[x.key]?'Back to topics':'Complete')}</button></div>`};
+  return `${prev?`<a class="prev" href="${link(prev.key)}">‹ ${prev.m.t}</a>`:'<span></span>'}<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${P.done[x.key]?`<span class="done">✓ Completed <button type="button" data-undo="${x.key}">Undo</button></span>`:''}<button class="btn" type="button" data-next="${x.key}">${next?(P.done[x.key]?'Next lesson':'Complete and continue'):(P.done[x.key]?'Back to topics':'Complete')}</button></div>`};
 
 const inp=(id,l,v,st)=>`<label for="${id}">${l}<input id="${id}" type="number" value="${v}" step="${st||'any'}" inputmode="decimal"></label>`;
 const TOOLS={
@@ -807,13 +815,13 @@ function calc(){
 function lesson(x){
   const {s,m,key}=x;
   app.innerHTML=`<article class="lesson"><div class="wrap narrow">
-  <nav class="crumbs"><a href="#">Topics</a> › <a href="#${s.id}">${s.name}</a> · Lesson ${x.i+1} of ${s.mods.length} · ${m.min} min</nav>
+  <nav class="crumbs"><a href="${link('')}">Topics</a> › <a href="${link(s.id)}">${s.name}</a> · Lesson ${x.i+1} of ${s.mods.length} · ${m.min} min</nav>
   <h1>${m.t}</h1>
   <p class="lead">${m.soru}</p>
   <div class="body">${m.b}</div>
   <div class="sec"><p class="lbl">Chain of logic</p><ol class="chain">${m.zincir.map(z=>`<li>${z}</li>`).join('')}</ol></div>
   ${m.tool?TOOLS[m.tool]():''}
-  <div class="duo sec"><div class="box"><p class="lbl">Common misconception</p><p>${m.yanilgi}</p></div><div class="box links"><p class="lbl">How it connects</p>${m.bag.map(([k,w])=>{const y=find(k);return y?`<a href="#${k}">${y.m.t} <small>${y.s.name}</small><span>${w}</span></a>`:''}).join('')}</div></div>
+  <div class="duo sec"><div class="box"><p class="lbl">Common misconception</p><p>${m.yanilgi}</p></div><div class="box links"><p class="lbl">How it connects</p>${m.bag.map(([k,w])=>{const y=find(k);return y?`<a href="${link(k)}">${y.m.t} <small>${y.s.name}</small><span>${w}</span></a>`:''}).join('')}</div></div>
   <div class="idea sec"><p class="lbl">The idea to remember</p><p>${m.fikir}</p></div>
   <div class="quiz sec"><p class="lbl">Got it?</p><div id="q-${key}">${quizHTML(key,m)}</div></div>
   <div class="think sec"><div><p class="lbl">Think about it</p><p>${m.dusun}</p></div><button class="btn ghost" type="button" data-discuss="${key}">Discuss with AI</button></div>
@@ -835,7 +843,7 @@ const AI_CONFIG={endpoint:document.querySelector('meta[name="fa-api"]')?.content
 const GC_CODE="understandfinance";
 const GC_ON=!!GC_CODE&&!!AI_CONFIG.endpoint;
 function gcCount(path,title,event){if(!GC_ON||!window.goatcounter||!window.goatcounter.count)return;try{window.goatcounter.count({path,title,event:!!event})}catch(e){}}
-function gcPage(){const h=decodeURIComponent(location.hash.slice(1)),x=find(h),s=S.find(y=>y.id===h);gcCount("/"+h,x?x.m.t:s?s.name:"Home")}
+function gcPage(){const h=keyFromPath(),x=find(h),s=S.find(y=>y.id===h);gcCount(location.pathname,x?x.m.t:s?s.name:"Home")}
 if(GC_ON){window.goatcounter={no_onload:true};const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://"+GC_CODE+".goatcounter.com/count";g.onload=gcPage;document.head.appendChild(g)}
 const CH=[];let ctxKey='',ctxOff=false,busy=null,SUGC=[];
 const activeCtx=()=>ctxOff?'':ctxKey;
@@ -911,7 +919,10 @@ async function send(text){
   setBusy(null);drawLog();
 }
 function route(){
-  const h=decodeURIComponent(location.hash.slice(1)),[sid,...r]=h.split('-'),s=S.find(x=>x.id===sid);
+  const hh=decodeURIComponent(location.hash.slice(1));
+  // An old #link (shared before real addresses existed) moves to its real address.
+  if(PATH&&hh&&(find(hh)||S.some(y=>y.id===hh))){history.replaceState(null,"",link(hh));}
+  const h=PATH?keyFromPath():hh,[sid,...r]=h.split('-'),s=S.find(x=>x.id===sid);
   closeRes();
   const x=s&&r.length?find(h):null;
   ctxKey=x?x.key:'';ctxOff=false;
@@ -919,8 +930,9 @@ function route(){
   else if(s)track(s);
   else home();
   drawCtx();
+  if(PATH)document.title=x?x.m.t+' | Understand Finance':s?s.name+' | Understand Finance':'Understand Finance';
   gcPage();
-  if(h==='asistan'){history.replaceState(null,'',location.pathname+location.search);openChat()}
+  if(hh==='asistan'){history.replaceState(null,'',location.pathname+location.search);openChat()}
   window.scrollTo(0,0);
 }
 
@@ -930,7 +942,7 @@ document.addEventListener('input',e=>{
     const q=e.target,res=q.nextElementSibling,v=q.value.trim().toLocaleLowerCase('en');
     if(v.length<2){res.classList.remove('open');res.innerHTML='';return}
     const hits=ALL.filter(x=>x.txt.includes(v)).slice(0,8);
-    res.innerHTML=hits.length?hits.map(x=>`<a href="#${x.key}">${x.m.t}<small>${x.s.name} · ${x.m.soru}</small></a>`).join(''):`<a href="#" data-askq="${esc(q.value.trim())}">Not found in the lessons<small>Ask the AI: "${esc(q.value.trim())}" ›</small></a>`;
+    res.innerHTML=hits.length?hits.map(x=>`<a href="${link(x.key)}">${x.m.t}<small>${x.s.name} · ${x.m.soru}</small></a>`).join(''):`<a href="#" data-askq="${esc(q.value.trim())}">Not found in the lessons<small>Ask the AI: "${esc(q.value.trim())}" ›</small></a>`;
     res.classList.add('open');
   }
   if(e.target.matches('.ins input'))calc();
@@ -954,7 +966,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-ans]');
   if(a){const k=a.dataset.ans,x=find(k);if(P.ans[k]==null){P.ans[k]=+a.dataset.i;save();document.getElementById('q-'+k).innerHTML=quizHTML(k,x.m)}return}
   const nx=e.target.closest('[data-next]');
-  if(nx){const k=nx.dataset.next,x=find(k),next=ALL[ALL.indexOf(x)+1];P.done[k]=1;save();gcCount('lesson-done','Lesson completed',true);location.hash=next?next.key:'';if(!next)route();return}
+  if(nx){const k=nx.dataset.next,x=find(k),next=ALL[ALL.indexOf(x)+1];P.done[k]=1;save();gcCount('lesson-done','Lesson completed',true);go(next?next.key:'');return}
   const un=e.target.closest('[data-undo]');
   if(un){delete P.done[un.dataset.undo];save();document.getElementById('pg').innerHTML=pagerHTML(find(un.dataset.undo));return}
   const dc=e.target.closest('[data-discuss]');
@@ -966,6 +978,16 @@ document.addEventListener('click',e=>{
 });
 document.getElementById('askf').addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=askq.value;askq.value='';autosize();send(v)});
 window.addEventListener('hashchange',route);
+if(PATH){
+  window.addEventListener('popstate',route);
+  for(const a of document.querySelectorAll('.logo,#nav a'))a.setAttribute('href','/');
+  // Links to our own pages change the page without reloading it.
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest('a[href^="/"]');if(!a||a.target)return;
+    e.preventDefault();const u=a.getAttribute('href');if(u!==location.pathname)history.pushState(null,'',u);route();
+  });
+}
 const start=d=>{
   P=d&&d.done?d:null;
   if(!P){try{P=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){P=null}}

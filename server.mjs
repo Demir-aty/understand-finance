@@ -40,6 +40,74 @@ Scope (strict): you only help with finance and economics: money, personal financ
 Format: plain text, short paragraphs, bullet points starting with "- " if needed, **bold** for emphasis. No headings or tables.
 Always answer in American English. Default to the US system: US dollars, US institutions (the Fed, SEC, FDIC, Treasury), US products (401(k), IRA, FICO scores, mortgages, ETFs) and US examples, unless the learner asks about another country.`;
 
+// ===== Pages with their own address, so Google can find every topic and lesson =====
+// The lessons live in index.html (const S=[...], each with a "u" address part); the server reads them once at start.
+// Each page gets its own title, description and canonical link, plus the lesson text in the HTML
+// so search engines see it straight away; the page's script then draws the full interactive version.
+const SITE = (process.env.SITE_URL || "https://understand-finance.onrender.com").replace(/\/+$/, "");
+const PAGE_HTML = (await readFile(PAGE_URL, "utf8"))
+  .replace('<meta name="fa-api" content="">', '<meta name="fa-api" content="/api/ask">'); // in the copy on Claude this stays empty
+const escHtml = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const plain = h => String(h).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const clip = (t, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)) + "…");
+const TAGLINE = "Short lessons on the logic behind money, markets and the economy, with an AI tutor.";
+
+function buildPages() {
+  const src = PAGE_HTML.match(/const S=(\[[\s\S]*?\n\]);/);
+  if (!src) throw new Error("Lesson data (const S=[...]) not found in index.html");
+  const S = new Function("return " + src[1])();
+  const all = S.flatMap(s => s.mods.map(m => ({ s, m, path: `/${s.u}/${m.u}` })));
+  const byKey = new Map(all.map(x => [`${x.s.id}-${x.m.id}`, x]));
+  const pages = new Map();
+  pages.set("/", {
+    path: "/", title: "Understand Finance: learn the logic behind money and markets", desc: TAGLINE,
+    body: `<h1>Understand finance.</h1><p>${escHtml(TAGLINE)}</p><h2>Topics</h2><ul>${S.map(s =>
+      `<li><a href="/${s.u}">${escHtml(s.name)}</a>: ${escHtml(plain(s.lead))}</li>`).join("")}</ul>`,
+  });
+  for (const s of S) {
+    pages.set(`/${s.u}`, {
+      path: `/${s.u}`, title: `${s.name}: ${s.mods.length} short lessons | Understand Finance`, desc: clip(plain(s.lead)),
+      body: `<p><a href="/">All topics</a></p><h1>${escHtml(s.name)}</h1><p>${escHtml(plain(s.lead))}</p><ol>${s.mods.map(m =>
+        `<li><a href="/${s.u}/${m.u}">${escHtml(m.t)}</a>: ${escHtml(m.soru)}</li>`).join("")}</ol>`,
+    });
+  }
+  all.forEach((x, i) => {
+    const { s, m } = x, next = all[i + 1];
+    const links = m.bag.map(([k, why]) => byKey.get(k)).filter(Boolean);
+    pages.set(x.path, {
+      path: x.path, title: `${m.t} | Understand Finance`, desc: clip(`${m.soru} ${m.fikir}`),
+      body: `<p><a href="/">Topics</a> › <a href="/${s.u}">${escHtml(s.name)}</a></p>
+<article><h1>${escHtml(m.t)}</h1><p><strong>${escHtml(m.soru)}</strong></p>${m.b}
+<h2>Chain of logic</h2><ol>${m.zincir.map(z => `<li>${escHtml(z)}</li>`).join("")}</ol>
+<h2>The main idea</h2><p>${escHtml(m.fikir)}</p>
+<h2>Common misconception</h2><p>${escHtml(m.yanilgi)}</p>
+<h2>Think about it</h2><p>${escHtml(m.dusun)}</p>
+<h2>Key terms</h2><ul>${m.k.map(k => `<li>${escHtml(k)}</li>`).join("")}</ul>
+${links.length ? `<h2>How it connects</h2><ul>${links.map(y => `<li><a href="${y.path}">${escHtml(y.m.t)}</a></li>`).join("")}</ul>` : ""}
+${next ? `<p>Next lesson: <a href="${next.path}">${escHtml(next.m.t)}</a></p>` : ""}</article>`,
+    });
+  });
+  return pages;
+}
+const PAGES = buildPages();
+const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
+  [...PAGES.keys()].map(p => `  <url><loc>${SITE}${p === "/" ? "/" : p}</loc></url>`).join("\n")}\n</urlset>\n`;
+
+function setMeta(html, attr, key, value) {
+  return html.replace(new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(">)`), (_, a, b) => a + escHtml(value) + b);
+}
+function renderPage(p) {
+  const url = SITE + p.path;
+  let html = PAGE_HTML.replace(/<title>[^<]*<\/title>/, `<title>${escHtml(p.title)}</title>\n<link rel="canonical" href="${url}">`);
+  html = setMeta(html, "name", "description", p.desc);
+  html = setMeta(html, "property", "og:title", p.title);
+  html = setMeta(html, "property", "og:description", p.desc);
+  html = setMeta(html, "property", "og:url", url);
+  html = setMeta(html, "name", "twitter:title", p.title);
+  html = setMeta(html, "name", "twitter:description", p.desc);
+  return html.replace('<main id="app"></main>', `<main id="app"><div class="wrap narrow ssr">${p.body}</div></main>`);
+}
+
 const hits = new Map();
 function rateLimited(ip) {
   const now = Date.now();
@@ -137,11 +205,23 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
     if (req.method === "POST" && path === "/api/ask") return await handleAsk(req, res);
-    if (req.method === "GET" && (path === "/" || path === "/index.html")) {
-      // Tell the page its API address; in the copy on Claude this stays empty.
-      const html = (await readFile(PAGE_URL, "utf8")).replace('<meta name="fa-api" content="">', '<meta name="fa-api" content="/api/ask">');
+    const isGet = req.method === "GET" || req.method === "HEAD";
+    if (isGet && path.length > 1 && path.endsWith("/")) {
+      res.writeHead(301, { Location: path.replace(/\/+$/, "") || "/" });
+      return res.end();
+    }
+    const page = isGet && PAGES.get(path === "/index.html" ? "/" : path);
+    if (page) {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-      return res.end(html);
+      return res.end(req.method === "HEAD" ? undefined : renderPage(page));
+    }
+    if (isGet && path === "/sitemap.xml") {
+      res.writeHead(200, { "Content-Type": "application/xml; charset=utf-8" });
+      return res.end(SITEMAP);
+    }
+    if (isGet && path === "/robots.txt") {
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n`);
     }
     if (req.method === "GET" && path === "/og.png") {
       // The picture shown when the link is shared (WhatsApp, X, LinkedIn...).
@@ -154,7 +234,8 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
       return res.end("ok");
     }
-    res.writeHead(404,{ "Content-Type": "text/plain; charset=utf-8" }); res.end("Not found");
+    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+    res.end(`<!DOCTYPE html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Understand Finance</title></head><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:80px auto;padding:0 20px;color:#1d1d1f"><h1>Page not found</h1><p>This page doesn't exist. <a href="/" style="color:#0071e3">Go to Understand Finance</a> to see all topics.</p></body></html>`);
   } catch (err) {
     console.error(err);
     if (!res.headersSent) sendJson(res, 500, { error: "Server error." }); else res.end();
