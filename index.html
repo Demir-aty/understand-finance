@@ -145,7 +145,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);bac
 
 .tool{background:var(--alt);border-radius:18px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px}
 .tool h3{grid-column:1/-1}
-.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:end}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:end;align-content:start}
 .ins label{font-size:14px;color:var(--mute);display:grid;gap:5px}
 .ins input{height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:16px;width:100%}
 .ins input:focus{border-color:var(--blue);outline:0}
@@ -155,6 +155,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);bac
 .rows{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
 .row .b{height:10px;border-radius:5px;background:var(--blue)}
+.row small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .pat{margin-top:48px}
@@ -178,7 +179,7 @@ body.chat-open .fab,body.chat-open .fab-tip{display:none}
 body.chat-open .chat{transform:none;visibility:visible}
 @media(min-width:1000px){body.chat-open{padding-right:var(--cw)}}
 @media(max-width:999px){.chat{width:min(100%,440px);box-shadow:-12px 0 40px rgba(0,0,0,.14)}body.chat-open{overflow:hidden}}
-@media(max-width:600px){.chat{width:100%;border-left:0}.fab{right:16px;bottom:16px}.fab-tip{display:none}}
+@media(max-width:600px){.chat{width:100%;border-left:0}.fab{right:16px;bottom:16px;transition:transform .25s ease,opacity .25s ease}.fab-tip{display:none}body.fab-away .fab{transform:translateY(110px);opacity:0;pointer-events:none}}
 .ch-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 8px 10px 16px;border-bottom:1px solid var(--line)}
 .ch-title{display:flex;gap:10px;align-items:center}
 .bot{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
@@ -308,7 +309,7 @@ fikir:`A credit score is your financial reputation as a number; it's built slowl
 dusun:`Why might a person who has never borrowed at all have a harder time getting a loan than someone with a modest debt they always pay on time?`,
 k:[`FICO score`,`Credit utilization`,`Hard vs soft inquiry`],
 q:{q:`Sam pays every card in full each month but usually runs the balances close to the limit before paying. What's likely hurting Sam's score?`,o:[`Too many on-time payments`,`High credit utilization at the moment the balance is reported`,`Checking the score too often`,`Having too few bank accounts`],a:1,w:`Utilization is measured from the balance the card reports, often before you pay. Balances near the limit look like financial stress, even when they're paid in full.`}},
-{id:'debt',u:'why-debt-snowballs',t:`Why debt snowballs`,s:`Debt`,min:7,
+{id:'debt',u:'why-debt-snowballs',t:`Why debt snowballs`,s:`Debt`,min:7,tool:'debt',
 soru:`Why is credit card debt so hard to escape once it starts?`,
 b:`<p>Compounding is the engine of investing, and debt is that same engine running in reverse. Credit cards charge high interest, often above 20% a year, and unpaid interest is added to the balance, so next month you pay interest on the interest. A balance left alone doesn't sit still; it grows.</p><p>The <b>minimum payment</b> is designed to keep you current, not to get you out. Paying only the minimum can stretch a modest balance over many years and cost more in interest than the original purchases.</p><p>Not all debt is the same, though. Borrowing to buy something that lasts or grows in value, like a home or an education that raises your income, can make sense. Borrowing at a high rate for things that are gone next month is what drains wealth. To get out, there are two classic methods: the <b>avalanche</b> pays the highest-rate debt first and saves the most money; the <b>snowball</b> pays the smallest balance first and builds momentum through quick wins.</p>`,
 zincir:[`Interest is charged on the balance`,`Unpaid interest joins the balance`,`Interest is charged on the interest`,`Minimum payments barely dent the total`],
@@ -318,7 +319,7 @@ fikir:`High-interest debt is compounding working against you; the faster you sto
 dusun:`Why might paying off a 22% credit card be a better "investment" than putting the same money in the stock market?`,
 k:[`Compound interest`,`Minimum payment`,`Avalanche vs snowball`],
 q:{q:`Pat has $3,000 on a card at 24% and $8,000 on a car loan at 6%, with $500 extra each month. Which plan saves the most interest?`,o:[`Split the extra money evenly`,`Put the extra money toward the car loan because it's bigger`,`Put the extra money toward the credit card first`,`Save it and pay both minimums`],a:2,w:`Every dollar paid toward the 24% card avoids four times as much interest as a dollar toward the 6% loan. Size doesn't matter; the rate does.`}},
-{id:'retirement',u:'time-taxes-and-retirement-accounts',t:`Time, taxes and retirement accounts`,s:`Retirement`,min:8,
+{id:'retirement',u:'time-taxes-and-retirement-accounts',t:`Time, taxes and retirement accounts`,s:`Retirement`,min:8,tool:'retire',
 soru:`Why do 401(k)s and IRAs make such a big difference over a working life?`,
 b:`<p>Saving for retirement has two powerful allies: <b>time</b> and <b>tax breaks</b>. Time matters because of compounding: money invested in your twenties has decades to grow, so a dollar saved early can end up worth many times a dollar saved late. Starting is worth more than starting big.</p><p>Tax breaks matter because taxes chip away at growth every year. Accounts like a <b>401(k)</b> through your employer and an <b>IRA</b> you open yourself shelter your investments. In a traditional account you get a tax break now and pay tax when you withdraw; in a <b>Roth</b> account you pay tax now and withdrawals in retirement are tax-free. The choice comes down to whether you expect your tax rate to be higher now or later.</p><p>Many employers also offer a <b>match</b>: they add money when you contribute. That's an instant return you can't get anywhere else, which is why the first rule of retirement saving is to contribute at least enough to get the full match. The trade-off is access: taking money out early usually means taxes and penalties, which is deliberate, to keep retirement money for retirement.</p>`,
 zincir:[`Money invested early has longer to compound`,`Tax-sheltered accounts keep more of the growth`,`An employer match adds money instantly`,`Small, early, steady savings grow into a large sum`],
@@ -400,7 +401,7 @@ fikir:`A stock's price only means something next to what the company earns; the 
 dusun:`Why might a fast-growing young company have a P/E of 80 while an old, steady utility has a P/E of 15, and both be fairly priced?`,
 k:[`Price-to-earnings`,`Growth expectations`,`Value trap`],
 q:{q:`Stock X costs $300 with $15 profit per share; Stock Y costs $40 with $1 profit per share. Which is "cheaper" relative to its earnings?`,o:[`Y, because its price is lower`,`X, with a P/E of 20 versus Y's 40`,`They're the same`,`You can't compare them at all`],a:1,w:`X costs 20 times its profit and Y costs 40 times. The share price itself is irrelevant; what you pay per dollar of profit is what counts.`}},
-{id:'bearmarket',u:'bull-markets-bear-markets-and-crashes',t:`Bull markets, bear markets and crashes`,s:`Bull and bear`,min:8,
+{id:'bearmarket',u:'bull-markets-bear-markets-and-crashes',t:`Bull markets, bear markets and crashes`,s:`Bull and bear`,min:8,tool:'recover',
 soru:`Why do markets usually climb slowly but fall fast?`,
 b:`<p>A <b>bull market</b> is a long stretch of rising prices; a <b>bear market</b> is commonly defined as a fall of 20% or more from a peak, and a drop of 10% is called a <b>correction</b>. Rises tend to be gradual, built on growing profits and slowly rising confidence. Falls tend to be sudden, because fear spreads faster than optimism: investors who borrowed have to sell, selling pushes prices down, and lower prices force more selling.</p><p>The math of losses is harsh. If a stock falls 50%, it needs to rise <b>100%</b> just to get back to where it started. That's why big drops take so long to recover from, and why avoiding a total wipeout matters more than catching every rise.</p><p>To slow panics, US exchanges use <b>circuit breakers</b>: if the S&amp;P 500 falls 7% or 13% in a day, trading pauses for 15 minutes; at 20%, it stops for the rest of the day. The pause gives people time to think instead of reacting. Historically, US stocks have recovered from every bear market, but sometimes only after many years, which is why money you need soon shouldn't depend on the stock market.</p>`,
 zincir:[`Confidence builds slowly in a rising market`,`A shock triggers fear and selling`,`Forced selling pushes prices lower, faster`,`Recovery has to climb back a bigger percentage`],
@@ -421,7 +422,7 @@ fikir:`A stock is a share of a business's future; its price is the market's curr
 dusun:`Why might a stock fall on the day a company announces its highest profit ever?`,
 k:[`Ownership`,`Expectations`,`Dividends`],
 q:{q:`A company announces a 10% rise in profits, and its stock drops 8% the same day. What's the most likely reason?`,o:[`The market made a mistake`,`Investors had expected a bigger rise, so the result disappointed`,`Rising profits are bad for shareholders`,`The stock was sold by the company itself`],a:1,w:`The price already reflected high expectations. A good result that falls short of what was expected lowers the market's estimate of the future.`}},
-{id:'bonds',u:'how-bonds-work',t:`How bonds work`,s:`Bonds`,min:7,
+{id:'bonds',u:'how-bonds-work',t:`How bonds work`,s:`Bonds`,min:7,tool:'bond',
 soru:`Why do bond prices fall when interest rates rise?`,
 b:`<p>A bond is a loan you make to a government or company. In return you get fixed interest payments and your money back at the end. US <b>Treasury</b> bonds are backed by the federal government; corporate bonds pay more because the company might not pay you back.</p><p>Because a bond's payments are fixed, its price has to adjust when interest rates change. Say you own a bond paying 3% and new bonds start paying 5%. Nobody will pay full price for your 3% bond when they can get 5% elsewhere, so its price falls until its return matches the new rate. When rates fall, the opposite happens and existing bonds become more valuable.</p><p>The longer a bond has left to run, the more its price moves, because it locks in the old rate for more years. This sensitivity is called <b>duration</b>. It's why long-term bonds can lose a lot of value when rates rise quickly, even though they are "safe" in the sense that the government will pay.</p>`,
 zincir:[`A bond's payments are fixed`,`New bonds pay the current rate`,`Old bonds must get cheaper to compete`,`Longer bonds move more`],
@@ -431,7 +432,7 @@ fikir:`A bond's payments are fixed, so its price does the adjusting: when rates 
 dusun:`Why would a bank that bought lots of long-term bonds when rates were low be in trouble if rates rose quickly?`,
 k:[`Treasuries`,`Yield`,`Duration`],
 q:{q:`Interest rates rise sharply. Which bond's price falls the most?`,o:[`A 1-year Treasury`,`A 30-year Treasury`,`A 3-month Treasury bill`,`They all fall by the same amount`],a:1,w:`The 30-year bond locks in the old, lower rate for the longest time, so it has to drop the most to compete with new bonds.`}},
-{id:'index',u:'why-most-experts-dont-beat-the-market',t:`Why most experts don't beat the market`,s:`Index funds`,min:8,
+{id:'index',u:'why-most-experts-dont-beat-the-market',t:`Why most experts don't beat the market`,s:`Index funds`,min:8,tool:'fees',
 soru:`If professional fund managers are so smart, why do most of them fail to beat the market?`,
 b:`<p>Think of the market as the average of all investors. Before costs, for every investor who beats the average, someone else must fall behind it; beating the market is a zero-sum contest. After costs it becomes negative-sum, because active managers charge higher fees and trade more. So the average active dollar must trail the market by roughly its costs.</p><p>Competition makes it harder still. Prices already reflect what thousands of skilled, well-informed professionals know, so finding a stock that's truly mispriced is difficult, and the few who succeed in one period rarely repeat it reliably. Long-term studies keep finding that most actively managed funds fall behind their benchmark over long periods.</p><p>That's the case for <b>index funds</b> and <b>ETFs</b> that simply own the whole market, such as an S&amp;P 500 fund. They don't try to win; they guarantee you the market's return minus a very small fee. Over decades, that low cost and broad diversification often beat the experts.</p>`,
 zincir:[`The market is the average of all investors`,`Beating it is zero-sum before costs`,`Fees and trading make it negative-sum`,`Low-cost index funds capture the average cheaply`],
@@ -794,10 +795,16 @@ const pagerHTML=x=>{const idx=ALL.indexOf(x),prev=ALL[idx-1],next=ALL[idx+1];
 const inp=(id,l,v,st)=>`<label for="${id}">${l}<input id="${id}" type="number" value="${v}" step="${st||'any'}" inputmode="decimal"></label>`;
 const TOOLS={
  lbo:()=>`<div class="tool sec"><h3>Try it yourself: LBO model</h3><div class="ins">${inp('l-e','Entry EBITDA ($m)',100)}${inp('l-m','Entry multiple (x)',8,.5)}${inp('l-d','Debt share (%)',60)}${inp('l-g','Annual EBITDA growth (%)',8)}${inp('l-x','Exit multiple (x)',9,.5)}${inp('l-n','Holding period (years)',5,1)}${inp('l-p','Debt repaid (%)',50)}</div><div class="out" id="o-lbo"></div></div>`,
- bs:()=>`<div class="tool sec"><h3>Try it yourself: option price</h3><div class="ins">${inp('b-s','Stock price (S)',100)}${inp('b-k','Strike price (K)',100)}${inp('b-t','Time to expiry (years)',1,.25)}${inp('b-v','Volatility (%)',20)}${inp('b-r','Risk-free rate (%)',5)}</div><div class="out" id="o-bs"></div></div>`
+ bs:()=>`<div class="tool sec"><h3>Try it yourself: option price</h3><div class="ins">${inp('b-s','Stock price (S)',100)}${inp('b-k','Strike price (K)',100)}${inp('b-t','Time to expiry (years)',1,.25)}${inp('b-v','Volatility (%)',20)}${inp('b-r','Risk-free rate (%)',5)}</div><div class="out" id="o-bs"></div></div>`,
+ debt:()=>`<div class="tool sec"><h3>Try it yourself: how long will this debt last?</h3><div class="ins">${inp('d-b','Balance ($)',5000,100)}${inp('d-r','Interest rate (APR %)',22)}${inp('d-p','Monthly payment ($)',150,10)}</div><div class="out" id="o-debt"></div></div>`,
+ retire:()=>`<div class="tool sec"><h3>Try it yourself: the cost of starting late</h3><div class="ins">${inp('r-m','Saved each month ($)',300,25)}${inp('r-r','Yearly return (%)',7)}${inp('r-a','Starting age',25,1)}${inp('r-e','Retirement age',65,1)}</div><div class="out" id="o-retire"></div></div>`,
+ bond:()=>`<div class="tool sec"><h3>Try it yourself: when rates move</h3><div class="ins">${inp('bd-c','Your bond pays (%)',3,.25)}${inp('bd-y','New bonds now pay (%)',5,.25)}</div><div class="out" id="o-bond"></div></div>`,
+ recover:()=>`<div class="tool sec"><h3>Try it yourself: climbing back from a loss</h3><div class="ins">${inp('lr-d','Market drop (%)',50,5)}${inp('lr-r','Yearly return afterward (%)',7)}</div><div class="out" id="o-recover"></div></div>`,
+ fees:()=>`<div class="tool sec"><h3>Try it yourself: what a fee really costs</h3><div class="ins">${inp('f-a','Amount invested ($)',10000,1000)}${inp('f-r','Yearly return before fees (%)',7)}${inp('f-y','Years',30,1)}${inp('f-l','Low fee (%)',0.05,.05)}${inp('f-h','High fee (%)',1,.05)}</div><div class="out" id="o-fees"></div></div>`
 };
 const val=id=>parseFloat(document.getElementById(id)?.value);
 function calc(){
+  calcMore();
   const o=document.getElementById('o-lbo');
   if(o){const E0=val('l-e'),M0=val('l-m'),dp=val('l-d')/100,g=val('l-g')/100,M1=val('l-x'),n=val('l-n'),pay=val('l-p')/100;
     if([E0,M0,dp,g,M1,n,pay].some(isNaN)||n<=0||E0<=0||dp>=1){o.innerHTML='<p class="why">Check the values: years and EBITDA must be above zero, and the debt share below 100%.</p>'}else{
@@ -810,6 +817,47 @@ function calc(){
     const N=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-(x**2)/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
     const d1=(Math.log(Sx/K)+(r+v*v/2)*T)/(v*Math.sqrt(T)),d2=d1-v*Math.sqrt(T),df=Math.exp(-r*T),C=Sx*N(d1)-K*df*N(d2),Pp=K*df*N(-d2)-Sx*N(-d1);
     b.innerHTML=`<div class="big"><div><b>${fmt(C,2)}</b><span>Right to buy (call)</span></div><div><b>${fmt(Pp,2)}</b><span>Right to sell (put)</span></div></div><p class="why">Raise volatility from 20 to 40: both options gain value. Uncertainty favors the holder whose loss is capped.</p>`}}
+}
+
+// The five everyday calculators (debt, retirement, bonds, loss recovery, fees).
+const usd=v=>'$'+fmt(Math.round(v),0);
+const bars=(list,fmtV)=>{const mx=Math.max(...list.map(r=>Math.abs(r[1])),1e-9);return `<div class="rows">${list.map(r=>`<div class="row"><span>${r[0]}</span><div class="b" style="width:${Math.max(Math.abs(r[1])/mx*100,1)}%;opacity:${r[2]?.35:1}"></div><span class="v">${fmtV(r[1])}</span></div>`).join('')}</div>`};
+const bad=(o,t)=>{o.innerHTML=`<p class="why">${t}</p>`};
+function calcMore(){
+  let o=document.getElementById('o-debt');
+  if(o){const B=val('d-b'),apr=val('d-r'),pay=val('d-p');
+    if([B,apr,pay].some(isNaN)||B<=0||apr<0||pay<=0)bad(o,'Balance and payment must be above zero.');else{
+    const run=p=>{const i=apr/1200;if(p<=B*i+1e-9)return null;let b=B,m=0,paid=0;while(b>0.005&&m<1200){b+=b*i;const x=Math.min(p,b);b-=x;paid+=x;m++}return{m,int:paid-B}};
+    const len=m=>m<12?`${m} mo`:`${Math.floor(m/12)} yr ${m%12} mo`;
+    const r=run(pay);
+    if(!r)o.innerHTML=`<div class="big"><div><b>Never</b><span>Paid off</span></div><div><b>${usd(B*apr/1200)}</b><span>Interest added each month</span></div></div><p class="why">Your payment doesn't even cover the interest, so the balance never shrinks. Raise the payment above ${usd(B*apr/1200)} and watch what happens.</p>`;
+    else{const sc=[[pay,'Your plan'],[pay+50,'+$50 a month'],[pay+100,'+$100 a month'],[pay*2,'Double payment']].map(([p,l])=>{const x=run(p);return x?[`${l}<small>${len(x.m)}</small>`,x.int]:null}).filter(Boolean);
+    o.innerHTML=`<div class="big"><div><b>${len(r.m)}</b><span>Until it's paid off</span></div><div><b>${usd(r.int)}</b><span>Total interest paid</span></div></div><p class="lbl">Total interest under each plan</p>${bars(sc,usd)}<p class="why">Each extra dollar goes straight to the balance, so it cuts both the time and the interest. Try a 6% rate with the same payment to see how much the rate alone matters.</p>`}}}
+  o=document.getElementById('o-retire');
+  if(o){const mo=val('r-m'),r=val('r-r')/100,a=val('r-a'),e=val('r-e');
+    if([mo,r,a,e].some(isNaN)||mo<=0||e<=a||r<=-1)bad(o,'Monthly saving must be above zero and retirement age above starting age.');else{
+    const fv=y=>{const n=Math.round(y*12),i=r/12;return i?mo*((1+i)**n-1)/i:mo*n};
+    const tot=fv(e-a),put=mo*12*(e-a);
+    const sc=[0,10,20].filter(d=>a+d<e).map(d=>[`Start at ${a+d}`,fv(e-a-d)]);
+    o.innerHTML=`<div class="big"><div><b>${usd(tot)}</b><span>At age ${e}</span></div><div><b>${usd(put)}</b><span>You put in</span></div></div><p class="lbl">Same monthly saving, different starting ages</p>${bars(sc,usd)}<p class="why">Starting ten years later doesn't just cost ten years of saving; it costs the decades of growth those early dollars would have had. This assumes a steady return; real markets go up and down.</p>`}}
+  o=document.getElementById('o-bond');
+  if(o){const c=val('bd-c')/100,y=val('bd-y')/100;
+    if([c,y].some(isNaN)||c<0||y<=-1)bad(o,'Enter a coupon of 0% or more and a market rate above −100%.');else{
+    const price=n=>{let p=0;for(let t=1;t<=n;t++)p+=1000*c/(1+y)**t;return p+1000/(1+y)**n};
+    const sc=[1,5,10,30].map(n=>{const p=price(n),ch=(p/1000-1)*100;return[`${n}-year: ${usd(p)}`,ch,ch<0]});
+    const p10=price(10);
+    o.innerHTML=`<div class="big"><div><b>${usd(p10)}</b><span>A $1,000 10-year bond is now worth</span></div><div><b>${(p10>=1000?'+':'−')+fmt(Math.abs(p10/10-100))}%</b><span>Change in price</span></div></div><p class="lbl">Price change by time left to run</p>${bars(sc,v=>(v>=0?'+':'−')+fmt(Math.abs(v))+'%')}<p class="why">Now set the new rate below ${fmt(c*100,2)}%: the same bonds become worth more than $1,000. Either way, the longer the bond, the bigger the move.</p>`}}
+  o=document.getElementById('o-recover');
+  if(o){const d=val('lr-d')/100,r=val('lr-r')/100;
+    if([d,r].some(isNaN)||d<=0||d>=1||r<=0)bad(o,'The drop must be between 0% and 100%, and the yearly return above zero.');else{
+    const need=x=>(1/(1-x)-1)*100,yrs=Math.log(1/(1-d))/Math.log(1+r);
+    const sc=[.1,.2,.3,.5,.8].map(x=>[`${Math.round(x*100)}% drop`,need(x)]);
+    o.innerHTML=`<div class="big"><div><b>+${fmt(need(d),0)}%</b><span>Gain needed to get back to even</span></div><div><b>${fmt(yrs)} yrs</b><span>At ${fmt(r*100)}% a year</span></div></div><p class="lbl">Bigger drops need much bigger comebacks</p>${bars(sc,v=>'+'+fmt(v,0)+'%')}<p class="why">A 10% drop needs only about 11% to recover, but an 80% drop needs 400%. That's why avoiding a wipeout matters more than catching every rise.</p>`}}
+  o=document.getElementById('o-fees');
+  if(o){const A=val('f-a'),r=val('f-r')/100,y=val('f-y'),lo=val('f-l')/100,hi=val('f-h')/100;
+    if([A,r,y,lo,hi].some(isNaN)||A<=0||y<=0||lo<0||hi<0)bad(o,'Amount and years must be above zero, and fees 0% or more.');else{
+    const end=f=>A*(1+r-f)**y,L=end(lo),H=end(hi),gap=Math.abs(L-H);
+    o.innerHTML=`<div class="big"><div><b>${usd(L)}</b><span>With a ${fmt(lo*100,2)}% fee</span></div><div><b>${usd(H)}</b><span>With a ${fmt(hi*100,2)}% fee</span></div></div>${bars([[`${fmt(lo*100,2)}% fee`,L],[`${fmt(hi*100,2)}% fee`,H],['Lost to fees',gap,true]],usd)}<p class="why">A 1% fee sounds tiny, but it's taken every year from a growing pile, so over decades it eats ${fmt(gap/Math.max(L,H)*100,0)}% of what you'd have had. Double the years and watch the gap grow faster than the money.</p>`}}
 }
 
 function lesson(x){
@@ -978,6 +1026,8 @@ document.addEventListener('click',e=>{
 });
 document.getElementById('askf').addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=askq.value;askq.value='';autosize();send(v)});
 window.addEventListener('hashchange',route);
+// On phones the AI button steps aside while you scroll down to read; it comes back when you scroll up or reach the end.
+let lastY=0;window.addEventListener('scroll',()=>{const y=window.scrollY,end=innerHeight+y>=document.documentElement.scrollHeight-40;document.body.classList.toggle('fab-away',y>lastY&&y>160&&!end);lastY=y},{passive:true});
 if(PATH){
   window.addEventListener('popstate',route);
   for(const a of document.querySelectorAll('.logo,#nav a'))a.setAttribute('href','/');
