@@ -138,6 +138,18 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);bac
 .think p{margin:0}
 .terms{display:flex;flex-wrap:wrap;gap:8px}
 .terms span{background:var(--alt);border-radius:980px;padding:5px 14px;font-size:14px;color:var(--mute)}
+.terms a{background:var(--alt);border-radius:980px;padding:6px 14px;font-size:14px;color:var(--ink)}
+.terms a:hover{text-decoration:none;color:var(--blue);background:#e8f1fd}
+.gl-jump{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.gl-jump a{min-width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--alt);font-weight:600;font-size:15px}
+.gl-jump a:hover{text-decoration:none;background:#e8f1fd}
+.gl-l{margin:36px 0 6px;font-size:22px;scroll-margin-top:80px}
+.glist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.glist a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.glist a:hover{text-decoration:none}
+.glist a:hover b{color:var(--blue)}
+.glist b{display:block;font-weight:600;margin-bottom:2px}
+.glist span{color:var(--mute);font-size:15px}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
 .pager .prev{font-size:16px}
 .pager .done{color:var(--mute);font-size:15px}
@@ -229,7 +241,7 @@ footer{background:var(--alt);color:var(--mute);font-size:14px;padding:26px 0 110
 <body>
 <header class="top"><div class="bar">
 <a class="logo" href="#"><i></i>Understand Finance</a>
-<nav class="nav" id="nav"><a href="#" class="on">Topics</a></nav>
+<nav class="nav" id="nav"><a href="#" class="on">Topics</a><a href="#glossary">Glossary</a></nav>
 <div class="srch"><input data-search type="search" placeholder="Search" aria-label="Search lessons or concepts" autocomplete="off"><div class="res"></div></div>
 </div></header>
 <main id="app"></main>
@@ -299,7 +311,7 @@ fikir:`Wealth comes from the gap between what you earn and what you spend; prote
 dusun:`Why might someone earning $60,000 save more than someone earning $150,000?`,
 k:[`Lifestyle creep`,`Pay yourself first`,`Emergency fund`],
 q:{q:`Jordan got a 20% raise but still has nothing saved at the end of each month. What's the most effective fix?`,o:[`Ask for another raise`,`Have a fixed amount moved to savings automatically on payday`,`Track every purchase in a spreadsheet`,`Wait until expenses fall on their own`],a:1,w:`The problem isn't income but spending that grows to fill it. Saving first, automatically, protects the gap before it gets spent.`}},
-{id:'credit',u:'how-your-credit-score-works',t:`How your credit score works`,s:`Credit scores`,min:7,
+{id:'credit',u:'how-your-credit-score-works',t:`How your credit score works`,s:`Credit scores`,min:7,tool:'util',
 soru:`Why does a three-digit number decide how much borrowing costs you?`,
 b:`<p>When a lender considers you, it can't see your character; it can see your track record. A <b>credit score</b> such as FICO turns your credit report from the three bureaus (Equifax, Experian, TransUnion) into a single estimate of one thing: how likely you are to pay back on time. It's a reputation, written as a number.</p><p>The biggest drivers follow from that question. <b>Paying on time</b> matters most, because past behavior predicts future behavior. Next comes <b>how much of your available credit you're using</b>: maxed-out cards signal stress, even if you pay them. A longer history and a mix of account types help a little; lots of new applications in a short time hurt a little.</p><p>The score matters because lenders price risk. A higher score means a lower interest rate, and on a 30-year mortgage or a car loan that difference adds up to thousands of dollars. Landlords, insurers and some employers look at your credit too.</p>`,
 zincir:[`Lenders can't see trustworthiness directly`,`They look at your repayment record`,`The score summarizes that record as risk`,`Lower risk earns a lower interest rate`],
@@ -350,7 +362,7 @@ fikir:`Banks earn the gap between what they pay depositors and what they charge 
 dusun:`Why might rising interest rates help a bank's profits at first, but hurt it if it locked a lot of money into long-term loans at old, low rates?`,
 k:[`Net interest margin`,`Maturity transformation`,`Bank capital`],
 q:{q:`A bank pays 2% on deposits and lends at 6%. What is its main risk if many depositors suddenly withdraw?`,o:[`It will earn too much interest`,`Its money is tied up in long-term loans and can't be handed back quickly`,`Borrowers will repay too early`,`Interest rates will fall to zero`],a:1,w:`Deposits can leave in a day, but loans take years to repay. A rush of withdrawals runs straight into that time mismatch.`}},
-{id:'creation',u:'how-a-loan-creates-money',t:`How a loan creates money`,s:`Money creation`,min:8,
+{id:'creation',u:'how-a-loan-creates-money',t:`How a loan creates money`,s:`Money creation`,min:8,tool:'loan',
 soru:`Where does most new money in the economy actually come from?`,
 b:`<p>It's natural to think a bank lends out money that someone else deposited. But in the modern system, the order is mostly reversed: when a bank approves a loan, it simply credits the borrower's account with new deposits. A number appears on the ledger, and that deposit is new money that didn't exist before. <b>Loans create deposits.</b></p><p>The money then spreads. The borrower pays a builder, the builder deposits the payment at another bank, and it keeps circulating. When the loan is repaid, that money disappears again. So most of the money supply is created and destroyed by ordinary bank lending, not by printing presses.</p><p>Banks can't create money without limit, though. Every loan must be backed by enough <b>capital</b>, it must be to a borrower who is likely to repay, and the Fed's interest rate decides how attractive borrowing is. When rates are low and confidence is high, lending and the money supply grow quickly; when rates rise or banks get nervous, lending slows and money creation slows with it.</p>`,
 zincir:[`A bank approves a loan`,`It credits the borrower's account: new money`,`That money flows through the economy`,`Repaying the loan removes it again`],
@@ -391,7 +403,7 @@ fikir:`An index squeezes a whole market into one number, and how it weights its 
 dusun:`If ten giant tech companies make up a large share of the S&P 500, how "diversified" is someone who owns only an S&P 500 fund?`,
 k:[`S&P 500`,`Dow Jones`,`Market-cap vs price weighting`],
 q:{q:`Company A's shares cost $500 each; Company B is twice as big in total value but its shares cost $50. Which one moves the Dow more?`,o:[`Company B, because it's bigger`,`Company A, because the Dow is weighted by share price`,`They move it equally`,`Neither is in the Dow`],a:1,w:`The Dow counts share price, not company size, so a high-priced share has more pull, which is one reason it's a quirky gauge.`}},
-{id:'pe',u:'price-to-earnings-ratio',t:`Reading a stock price: the P/E ratio`,s:`P/E ratio`,min:8,
+{id:'pe',u:'price-to-earnings-ratio',t:`Reading a stock price: the P/E ratio`,s:`P/E ratio`,min:8,tool:'pe',
 soru:`Is a $500 stock more expensive than a $20 stock?`,
 b:`<p>Not necessarily. The price of one share tells you almost nothing on its own, because companies divide themselves into very different numbers of shares. What matters is what you get for the price. The most common yardstick is the <b>price-to-earnings ratio (P/E)</b>: the share price divided by the company's profit per share. A P/E of 20 means you pay $20 for every $1 of yearly profit.</p><p>A high P/E means investors are paying a lot for today's profits, usually because they expect those profits to <b>grow</b> fast. A low P/E means the market expects little growth, or sees risk. Neither is good or bad by itself: a high P/E can be justified by real growth or can be a sign of hype, and a low P/E can be a bargain or a <b>value trap</b>, a company that's cheap because its business is shrinking.</p><p>Flip the ratio and you get the <b>earnings yield</b>: a P/E of 20 means earnings are 5% of the price. That's why stocks are often compared with bond yields: when bonds pay more, investors want stocks to be cheaper too.</p>`,
 zincir:[`Share price alone says nothing about value`,`P/E compares price with profit`,`A high P/E bets on future growth`,`Growth that fails to come makes the price fall`],
@@ -453,7 +465,7 @@ dusun:`Why might a 25-year-old and a 60-year-old with the same income need very 
 k:[`Asset allocation`,`Time horizon`,`Rebalancing`],
 q:{q:`Maya is saving for a house she plans to buy in 18 months. Where does this money most sensibly belong?`,o:[`Mostly in stocks for the highest growth`,`In safe, accessible places like high-yield savings or short-term Treasuries`,`In a single promising stock`,`In a 30-year bond fund`],a:1,w:`With a short horizon, a market drop could leave her short right when she needs the money. Stability matters more than growth here.`}}]},
 {id:'macro',u:'macroeconomics-and-the-fed',name:'Macroeconomics & the Fed',c:'#ffd27a',lead:`How the whole economy moves: what causes inflation, how the Fed steers with one interest rate, why recessions happen, and how government debt works.`,mods:[
-{id:'inflation',u:'what-causes-inflation',t:`What causes inflation`,s:`Inflation`,min:8,
+{id:'inflation',u:'what-causes-inflation',t:`What causes inflation`,s:`Inflation`,min:8,tool:'infl',
 soru:`What makes prices rise across the whole economy, and why does the Fed want a little inflation?`,
 b:`<p>Inflation is a general rise in prices, which is the same as money losing value. The classic cause is demand outrunning supply: when people and businesses want to spend more than the economy can produce, sellers can raise prices. That can come from a surge of spending, easy credit or government stimulus, or from <b>supply shocks</b> like an oil price spike or broken supply chains that make producing things more expensive.</p><p><b>Expectations</b> matter too. If workers expect prices to rise, they ask for bigger raises; if businesses expect costs to rise, they raise prices in advance. Inflation can feed itself, which is why central banks care so much about keeping expectations anchored.</p><p>The Fed aims for about 2% a year, not zero. A little inflation gives room to cut interest rates in a downturn and avoids <b>deflation</b>, falling prices, which can be worse: people delay buying because things will be cheaper later, debts get heavier in real terms, and the economy can stall.</p>`,
 zincir:[`Spending outruns what the economy can produce`,`Sellers raise prices`,`People expect more inflation and act on it`,`Inflation feeds itself unless expectations are anchored`],
@@ -747,6 +759,144 @@ const PAT={cols:[`Tulip mania, 1630s`,`1929`,`Dot-com bubble, 2000`,`2008`],rows
 [`The break`,`One day the buyers simply vanish`,`Forced selling and bank runs`,`Cash runs out and companies fail`,`Lehman collapses and interbank lending freezes`],
 [`Aftermath`,`The economic impact is smaller than people think`,`FDIC deposit insurance, Glass-Steagall and the SEC`,`The survivors become giant companies`,`Tighter capital rules`]]};
 
+const G={
+'Opportunity cost':`What you give up by choosing one option over the next best one. A dollar spent today is a dollar that can't be invested, so every choice carries a hidden price: the return or benefit you passed up.`,
+'Discounting':`Turning money you'll receive in the future into what it's worth today. Because money now can be invested, future money is worth less; the higher the interest rate or risk, the bigger the discount.`,
+'Compounding':`Earning returns on your past returns, not just on the money you put in. Growth builds on itself, so time matters enormously: small, steady gains turn into large sums over decades.`,
+'Profit and cash':`Profit is what accounting says a company earned; cash is the money that actually came in or went out. They can differ a lot, because sales on credit, inventory and big purchases move cash at different times than profit.`,
+'Working capital':`The money tied up in running a business day to day: inventory, plus what customers owe you, minus what you owe suppliers. A growing company can be profitable yet short of cash because growth soaks up working capital.`,
+'Leverage':`Using borrowed money to make a bigger bet than your own money allows. It magnifies results in both directions: gains grow faster, but so do losses, and debt must be repaid whatever happens.`,
+'Intrinsic value':`What something is really worth based on the cash it will produce over its life, as opposed to the price the market happens to put on it today. Estimating it always depends on assumptions about the future.`,
+'Multiple':`A shortcut for valuing a company by comparing its price with a measure like earnings or EBITDA, such as "10 times earnings." Multiples are quick, but they borrow the market's mood for similar companies.`,
+'Assumption':`A guess about the future that a valuation or forecast is built on, like growth, margins or interest rates. A model is only as good as its assumptions, so changing them is the best way to test it.`,
+'Risk premium':`The extra return investors demand for taking on risk instead of holding something safe like Treasury bills. It's why riskier investments must offer higher expected returns to attract money.`,
+'Diversification':`Spreading money across many investments so no single failure can sink you. It removes the risk specific to one company for free, which is why the market doesn't pay you for carrying that risk.`,
+'Systematic risk':`Risk that hits the whole market at once, like recessions or interest-rate shocks, and can't be removed by diversifying. Because it can't be avoided, it's the risk investors get paid to bear.`,
+'Lifestyle creep':`Spending that rises automatically as income rises, so a raise disappears into a nicer car, apartment or subscriptions. It's why higher earners often save no more than lower earners.`,
+'Pay yourself first':`Moving a set amount into savings the moment you're paid, then living on what's left. It works because automation beats willpower: savings happen before spending has a chance to grow.`,
+'Emergency fund':`A cash cushion, often a few months of essential expenses, kept somewhere safe and easy to reach. Its job is not to earn much but to keep a surprise bill or job loss from becoming high-interest debt.`,
+'FICO score':`The most widely used US credit score, from 300 to 850. It turns your credit report into an estimate of how likely you are to repay on time, and lenders use it to decide whether to lend and at what rate.`,
+'Credit utilization':`How much of your available credit card limits you're using, as a percentage. High utilization looks like financial stress to lenders and can lower your score even if you pay in full each month.`,
+'Hard vs soft inquiry':`A hard inquiry happens when you apply for credit and a lender checks your report; it can lower your score slightly for a while. A soft inquiry, like checking your own score, has no effect.`,
+'Compound interest':`Interest charged or earned on both the original amount and the interest already added. It makes savings snowball upward and unpaid debt snowball against you.`,
+'Minimum payment':`The smallest amount a credit card lets you pay to stay in good standing. It's designed to keep you current, not to get you out of debt; paying only the minimum can stretch a balance over many years.`,
+'Avalanche vs snowball':`Two ways to pay off several debts. The avalanche targets the highest interest rate first and saves the most money; the snowball pays the smallest balance first and builds motivation with quick wins.`,
+'401(k) and IRA':`US retirement accounts with tax advantages. A 401(k) is offered through your employer, often with a match; an IRA is one you open yourself. Both let investments grow without being taxed every year.`,
+'Roth vs traditional':`Two tax treatments for retirement accounts. Traditional gives you a tax break now and taxes withdrawals later; Roth taxes your money now and lets qualified withdrawals come out tax-free. The choice hinges on whether your tax rate will be higher now or later.`,
+'Employer match':`Money your employer adds to your 401(k) when you contribute, up to a limit. It's an instant, guaranteed return, which is why contributing at least enough to get the full match is the first rule of retirement saving.`,
+'Medium of exchange':`Money's job of being accepted in trade, so you don't have to barter goods for goods. It works only as long as everyone expects everyone else to accept it.`,
+'Store of value':`Money's job of keeping its worth over time, so you can earn today and spend later. High inflation breaks this job first, because savings lose purchasing power.`,
+'Fiat money':`Money that isn't backed by a commodity like gold but by trust in the government and central bank that issue it. Today's US dollar is fiat money.`,
+'Net interest margin':`The gap between what a bank earns on its loans and investments and what it pays on deposits, relative to its assets. It's the core of how traditional banks make money.`,
+'Maturity transformation':`What banks do when they take deposits that can be withdrawn any day and lend them out for years. It funds homes and businesses, but it's also why banks are exposed to runs.`,
+'Bank capital':`The bank's own money, the cushion between its assets and what it owes depositors. Capital absorbs losses first, so more capital means depositors are safer.`,
+'Money supply':`The total amount of money in the economy, mostly bank deposits rather than cash. It grows when banks make new loans and shrinks when loans are repaid.`,
+'Loans create deposits':`The modern view of banking: when a bank makes a loan, it credits the borrower's account with a new deposit, creating new money. Banks don't simply pass along savers' deposits.`,
+'Capital requirements':`Rules that make banks fund part of their lending with their own capital rather than borrowed money. They limit how much a bank can lend and how much risk it can take.`,
+'Bank run':`When many depositors try to withdraw at once because they fear a bank will fail. Since banks lend out most deposits, a run can sink even a healthy bank.`,
+'FDIC insurance':`US government-backed insurance on bank deposits, currently up to $250,000 per depositor, per insured bank, for each type of account ownership. It removes the reason for small depositors to panic.`,
+'Self-fulfilling panic':`A fear that makes itself come true, like a bank run: because people fear a failure, they act in ways that cause it. Breaking the fear, not fixing the bank, is often what stops it.`,
+'Bid and ask':`The bid is the highest price a buyer is offering for a stock; the ask is the lowest price a seller will accept. Trades happen when someone is willing to meet the other side's price.`,
+'Spread':`The gap between the bid and the ask price. It's a quiet cost of trading, small for heavily traded stocks and wider for rarely traded ones.`,
+'Market vs limit order':`A market order buys or sells right away at the best available price; a limit order only trades at your chosen price or better. One gives speed, the other gives price control.`,
+'S&P 500':`An index of about 500 large US companies, weighted by their market value. It's the most common single gauge of how the US stock market is doing.`,
+'Dow Jones':`The Dow Jones Industrial Average, an index of 30 large US companies. It's weighted by share price rather than company size, which makes it a famous but quirky measure of the market.`,
+'Market-cap vs price weighting':`Two ways to build an index. Market-cap weighting gives bigger companies more influence (like the S&P 500); price weighting gives stocks with higher share prices more influence (like the Dow).`,
+'Price-to-earnings':`The P/E ratio: a stock's price divided by its earnings per share. It shows how many dollars investors pay for each dollar of yearly profit, and how much future growth they're expecting.`,
+'Growth expectations':`What investors believe a company's future profits will be. Prices move when these expectations change, which is why stocks can fall on good news that wasn't good enough.`,
+'Value trap':`A stock that looks cheap, for example with a low P/E ratio, but is cheap for a good reason, such as a shrinking business. The low price turns out to be accurate, not a bargain.`,
+'Bull vs bear market':`A bull market is a long stretch of rising prices; a bear market is commonly defined as a fall of 20% or more from a peak. Markets tend to rise slowly and fall fast.`,
+'Correction':`A market drop of around 10% from a recent peak. Corrections are common and usually shallower than a bear market.`,
+'Circuit breakers':`Automatic trading pauses that kick in when the stock market falls sharply in a day. In the US, a drop of 7% or 13% in the S&P 500 pauses trading for 15 minutes, and 20% stops it for the day.`,
+'Ownership':`Owning a share means owning a small slice of a company and a claim on its future profits. Over the long run, a stock's value follows what the business earns.`,
+'Expectations':`What people believe will happen. In markets, prices reflect expectations, so they move on surprises; in the economy, expected inflation can push actual inflation up.`,
+'Dividends':`Cash a company pays out to its shareholders from its profits. Companies can also reinvest profits instead, aiming to grow the business and the share price.`,
+'Treasuries':`Bonds issued by the US government to borrow money. They're considered the safest bonds in dollars, and their yields serve as the benchmark for interest rates across the economy.`,
+'Yield':`The return a bond pays relative to its price. When a bond's price falls, its yield rises, because the same fixed payments now cost less to buy.`,
+'Duration':`A measure of how sensitive a bond's price is to interest rate changes. The longer a bond has left to run, the higher its duration and the more its price moves when rates change.`,
+'Active vs passive':`Active investing tries to beat the market by picking investments; passive investing simply owns the whole market through an index fund. Most active funds trail the market after fees over long periods.`,
+'Fees':`What you pay a fund or adviser, usually a percentage of your money each year. Because they're charged every year, small fee differences compound into large differences over decades.`,
+'Index funds and ETFs':`Funds that hold all the investments in an index, such as the S&P 500, instead of picking winners. They offer broad diversification at very low cost; ETFs trade on an exchange like a stock.`,
+'Asset allocation':`How you split your money among stocks, bonds and cash. It drives most of a portfolio's ups and downs and should match when you need the money and how much falling you can stand.`,
+'Time horizon':`How long until you need the money. A long horizon can ride out market crashes; money needed soon should stay in safer, steadier places.`,
+'Rebalancing':`Moving your portfolio back to its target mix, for example by selling some of what has risen and buying what has fallen. It keeps your risk where you chose to set it.`,
+'Demand and supply':`The basic forces behind prices. When people want more of something than is available, prices rise; when there's more than people want, prices fall.`,
+'Deflation':`A general fall in prices. It sounds good but can harm an economy: people delay buying, debts get heavier in real terms, and spending can spiral down.`,
+'Federal funds rate':`The interest rate banks charge each other for overnight loans, which the Federal Reserve targets. It sets the floor for borrowing costs across the US economy.`,
+'Dual mandate':`The two goals Congress gave the Federal Reserve: maximum employment and stable prices. The tension between them shapes almost every Fed decision.`,
+'Policy lags':`The delay between a central bank's decision and its full effect on the economy, often many months. It forces the Fed to act on forecasts rather than on what it can see today.`,
+'Business cycle':`The economy's recurring swing between expansions and recessions. It happens because spending, income, confidence and lending reinforce each other in both directions.`,
+'Feedback loops':`When an effect feeds back into its own cause. In the economy, falling spending cuts incomes, which cuts spending further; rising prices can fuel more buying.`,
+'Automatic stabilizers':`Government programs like unemployment insurance and progressive taxes that automatically support spending when the economy weakens, without any new law being passed.`,
+'Debt-to-GDP':`A country's government debt compared with the size of its economy. It's a better measure of the debt burden than the dollar amount, because a bigger economy can carry more debt.`,
+'Interest vs growth':`The comparison that decides whether government debt gets easier or harder to carry. If the economy grows faster than the interest rate on the debt, the burden can shrink relative to income.`,
+'Loss aversion':`The tendency to feel losses much more strongly than equal gains, by many estimates about twice as strongly. It leads investors to hold losers too long and panic in crashes.`,
+'Disposition effect':`Investors' habit of selling winning investments too early and holding losing ones too long, to lock in good feelings and avoid admitting a loss.`,
+'Sunk cost':`Money already spent that can't be recovered. Rational decisions should ignore it, but people often keep going just because they've already invested so much.`,
+'Herding':`Following what others are doing instead of thinking independently. In markets, it pushes prices too high in booms and too low in panics.`,
+'FOMO':`Fear of missing out: the worry that everyone else is getting rich without you. It pulls people into investments after prices have already risen a lot.`,
+'Recency bias':`Assuming what just happened will keep happening. After years of rising prices a crash seems impossible; after a crash, recovery seems impossible.`,
+'Overconfidence':`Overestimating how much we know and how accurate our predictions are. In investing, it leads to trading too much, betting too big and underestimating risk.`,
+'Hindsight bias':`The feeling that past events were obvious all along ("I knew it"). It makes the future seem more predictable than it really is.`,
+'Self-attribution':`Crediting wins to our own skill and blaming losses on bad luck. It keeps investors from learning from their mistakes.`,
+'Mental accounting':`Treating money differently depending on which mental "jar" it's in, such as spending a tax refund freely while budgeting a paycheck carefully, even though a dollar is a dollar.`,
+'Anchoring':`Leaning too heavily on the first number we see, like a purchase price or an "original" price tag, when judging what something is worth.`,
+'Nudges and defaults':`Designing choices so the wise option is the easy one, often by making it the default. Automatic enrollment in 401(k) plans is the classic example: most people simply keep the default.`,
+'Risk sharing':`Spreading a risky venture's possible losses across many investors, so no one is ruined if it fails. It's what made large, uncertain projects like long sea voyages fundable.`,
+'Limited liability':`The rule that shareholders can lose only what they invested, not their personal assets, if a company fails. It made it possible for ordinary people to invest in companies.`,
+'Liquidity':`How quickly and cheaply something can be turned into cash without losing value. Cash is perfectly liquid; a house or a private company is not.`,
+'Lender of last resort':`A central bank's role in a panic: lending to sound banks that are short of cash so a run doesn't destroy them. The Federal Reserve plays this role in the US.`,
+'Fixed exchange rate':`A currency whose value is tied to another currency or to gold at a set rate. It brings stability, but it forces the country to give up some control over its own economy.`,
+'Trust':`The foundation of money and finance. Money works because people trust it will be accepted; banks work because depositors trust they'll get their money back.`,
+'Monetary discipline':`Limits on how freely a central bank or government can create money, such as a gold peg. It guards against inflation but can make it harder to fight a downturn.`,
+'Incentives':`The rewards and penalties that shape behavior. In finance, when people are paid for volume rather than quality, as with many loans before 2008, risk builds up.`,
+'Securitization':`Bundling many loans, such as mortgages, into securities that investors can buy. It spreads risk widely but can weaken the original lender's reason to care about loan quality.`,
+'Contagion':`When trouble at one firm or market spreads to others, through shared exposures, forced selling or simple fear. It's how a local problem becomes a financial crisis.`,
+'Network effect':`When a service becomes more valuable as more people use it, like a payment network or a card brand. It helps the biggest players stay on top.`,
+'Intermediary':`A middleman that stands between two sides of a transaction, such as a bank, broker or payment network. Intermediaries provide trust and convenience, and they charge for it.`,
+'Instant payments':`Payment systems that move money between accounts in seconds, at any time of day. They change what people expect from banks and can cut out slower middlemen.`,
+'Data ownership':`Who controls your financial data: your bank or you. Rules that let customers share their data with other providers aim to increase competition.`,
+'API':`An application programming interface: a standard way for one piece of software to request data or actions from another. In finance, APIs let apps securely connect to bank accounts.`,
+'Competition':`Rivalry among companies for customers. In finance, more competition usually means lower fees and better products, which is why regulators try to lower barriers to switching.`,
+'Double spending':`The risk that the same digital money gets spent twice, since digital files can be copied. Banks prevent it with central ledgers; blockchains try to prevent it without a central authority.`,
+'Decentralization':`Spreading control across many participants instead of one central authority. Blockchains are decentralized ledgers, trading central trust for shared rules and heavy computation.`,
+'Alternative data':`Information beyond a traditional credit report, such as rent, utility or cash-flow records, used to judge creditworthiness. It can help people with thin credit files but raises fairness and privacy questions.`,
+'Explainability':`The ability to explain why a model made a decision, such as why a loan was declined. In US lending, people have a right to know the main reasons they were turned down.`,
+'Model risk':`The danger that a model is wrong, misused or built on conditions that no longer hold. Models trained on good times often fail exactly when times turn bad.`,
+'Advisory':`The investment bank's role as an adviser, for example on a merger or sale, paid with fees. Advice is the bank's product, so its incentives matter.`,
+'Information asymmetry':`When one side of a deal knows more than the other, like a company's managers versus outside investors. Much of finance exists to reduce or manage this gap.`,
+'Conflict of interest':`When an adviser's own interests pull against their client's, such as a bank paid only if a deal closes. Spotting where the incentives point is key to judging advice.`,
+'Synergy':`The extra value supposed to come from combining two companies, through lower costs or higher sales. Promised synergies are often bigger than the ones that actually arrive.`,
+'Control premium':`The extra amount a buyer pays above the market price to take control of a whole company. Control lets the buyer change strategy, management and finances.`,
+'Winner\'s curse':`The risk that whoever wins an auction overpaid, because winning means you valued it more than everyone else. It's a common trap in competitive takeovers.`,
+'Valuation range':`A range of possible values for a company, built from several methods side by side, instead of a single "true" price. The final price is set by negotiation within it.`,
+'Strategic vs financial buyer':`A strategic buyer is a company in the same or a related business that may gain synergies; a financial buyer, like a private equity fund, buys mainly for investment returns.`,
+'Book building':`How banks set an IPO price: they collect orders from big investors at different prices and use that demand to pick the final offer price.`,
+'Underpricing':`When an IPO is priced below what the market will pay, so the stock jumps on its first day. The jump is value that passes from the company's old owners to new investors.`,
+'GP and LP':`The two sides of a private equity fund. The general partner (GP) runs the fund and makes decisions; limited partners (LPs), such as pension funds, provide most of the money.`,
+'Carried interest':`The private equity manager's share of the fund's profits, often around 20% of gains above a minimum return. It ties the manager's pay to investors' results.`,
+'Alignment of interests':`Setting up pay and ownership so the people making decisions win only when their investors or owners win. It's the central idea behind private equity's structure.`,
+'Equity':`The owners' stake in a company: what's left after all debts are paid. In a buyout, it's the investors' own money, which bears losses first and keeps the upside.`,
+'Debt discipline':`The pressure that large debt payments put on a company's managers to cut waste and focus on cash. It's one argument for why leveraged buyouts can improve companies.`,
+'Value-creation thesis':`A private equity buyer's plan for how it will make a company worth more, such as growing sales, improving margins or buying competitors.`,
+'Due diligence':`The deep investigation of a company before a deal, covering its finances, contracts, customers and risks, to confirm what the buyer thinks it's paying for.`,
+'Buy-and-build':`A strategy of buying one "platform" company and then adding smaller rivals to it, aiming to grow faster and sell the combined business at a higher multiple.`,
+'Exit':`How a private equity fund cashes out of an investment, usually by selling to another company or fund, or through an IPO. Returns are only real once there's an exit.`,
+'IRR':`Internal rate of return: an investment's yearly growth rate, taking timing into account. It rewards getting money back quickly, sometimes more than making a lot of it.`,
+'MOIC':`Multiple on invested capital: how many times your money you got back, such as 2.5x. Unlike IRR, it ignores how long it took.`,
+'Probability':`A way of putting a number on how likely something is. Good finance thinking means weighing a range of outcomes and their chances, not betting on a single forecast.`,
+'Fat tail':`When extreme events happen more often than a normal bell curve predicts. Market crashes are fat-tail events, which is why models that assume normal behavior underestimate risk.`,
+'Asymmetry':`When the possible gain and possible loss aren't the same size. Options are asymmetric: the holder's loss is capped at the price paid while the gain can be large.`,
+'Volatility':`How much and how fast an investment's price swings up and down. It's the usual measure of risk, and higher volatility makes options more valuable.`,
+'Replication':`Building the same payoff as one investment out of others. The idea that an option can be copied with stock and borrowing is what made option prices calculable.`,
+'Correlation':`How much two investments move together, from +1 (always together) to −1 (always opposite). Mixing investments that aren't closely correlated lowers a portfolio's overall risk.`,
+'Beta':`How much a stock tends to move with the overall market. A beta of 1 moves with the market; above 1 swings more, below 1 swings less.`,
+'Sharpe ratio':`Return above the risk-free rate, divided by volatility. It shows how much extra return an investment earned for each unit of risk taken.`,
+'Overfitting':`Tuning a model or strategy so closely to past data that it captures noise instead of real patterns. It looks brilliant on history and fails on new data.`,
+'Out-of-sample test':`Checking a strategy on data it wasn't built on, to see whether its success was real or just a fit to the past.`,
+'Survivorship bias':`Drawing conclusions only from the winners that survived, while the failures quietly disappeared from the data. It makes funds, strategies and companies look better than they were.`,
+};
+
 const ALL=S.flatMap(s=>s.mods.map((m,i)=>({s,m,i,key:s.id+'-'+m.id})));
 const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
 ALL.forEach(x=>x.txt=[x.m.t,x.s.name,x.m.soru,x.m.fikir,x.m.yanilgi,x.m.zincir.join(' '),x.m.k.join(' '),strip(x.m.b)].join(' ').toLocaleLowerCase('en'));
@@ -758,13 +908,42 @@ const fmt=(v,d=1)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFrac
 const segDone=s=>s.mods.filter(m=>P.done[s.id+'-'+m.id]).length;
 const firstOpen=s=>s.mods.find(m=>!P.done[s.id+'-'+m.id])||s.mods[0];
 const find=k=>ALL.find(x=>x.key===k);
+/* ===== GLOSSARY =====
+   Every key term from the lessons (m.k) has a short definition in G and its own page (/glossary/credit-utilization).
+   Its address comes from the term itself: don't rename a published term, or its link breaks. */
+const gslug=t=>t.toLowerCase().replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const GL=Object.keys(G).sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})).map(t=>({t,u:gslug(t),d:G[t],ls:ALL.filter(x=>x.m.k.includes(t))}));
+const firstSentence=d=>d.split(/(?<=[.!?])\s/)[0];
+const termsHTML=list=>`<div class="terms">${list.map(t=>`<a href="${link('glossary/'+gslug(t))}">${t}</a>`).join('')}</div>`;
+function glossary(u){
+  const g=u&&GL.find(y=>y.u===u);
+  if(g){
+    const rel=[...new Set(g.ls.flatMap(x=>x.m.k))].filter(t=>t!==g.t).slice(0,8);
+    app.innerHTML=`<article class="lesson"><div class="wrap narrow">
+    <nav class="crumbs"><a href="${link('')}">Topics</a> › <a href="${link('glossary')}">Glossary</a></nav>
+    <h1>${g.t}</h1>
+    <p class="lead">${g.d}</p>
+    <div class="sec"><p class="lbl">Learn it in a lesson</p><ol class="lessons">${g.ls.map((x,i)=>`<li><a href="${link(x.key)}"><span class="num">${i+1}</span><span class="lt"><b>${x.m.t}</b><span>${x.s.name} · ${x.m.soru}</span></span><span class="dur">${x.m.min} min</span></a></li>`).join('')}</ol></div>
+    ${rel.length?`<div class="sec"><p class="lbl">Related terms</p>${termsHTML(rel)}</div>`:''}
+    </div></article>`;
+    return g;
+  }
+  const groups={};for(const y of GL){const l=/[a-z]/i.test(y.t[0])?y.t[0].toUpperCase():'#';(groups[l]=groups[l]||[]).push(y)}
+  app.innerHTML=`<section class="lesson"><div class="wrap narrow">
+  <a class="back" href="${link('')}">‹ All topics</a>
+  <h1>Glossary</h1><p class="sub">${GL.length} finance terms, each explained in plain English and linked to the lesson that teaches it.</p>
+  <nav class="gl-jump">${Object.keys(groups).map(l=>`<a href="#gl-${l}" data-jump="gl-${l}">${l}</a>`).join('')}</nav>
+  ${Object.entries(groups).map(([l,ys])=>`<h2 class="gl-l" id="gl-${l}">${l}</h2><ul class="glist">${ys.map(y=>`<li><a href="${link('glossary/'+y.u)}"><b>${y.t}</b><span>${firstSentence(y.d)}</span></a></li>`).join('')}</ul>`).join('')}
+  </div></section>`;
+  return null;
+}
 /* ===== ADDRESSES =====
    On the live site every topic and lesson has a real address (/investing/how-bonds-work) that Google can index;
    server.mjs serves the right page for each one. In the copy on Claude (no server) links stay as #ids.
    The u: fields in S are those addresses: don't change them once published, or shared links and search results break. */
 const PATH=!!document.querySelector('meta[name="fa-api"]')?.content;
-function link(k){if(!PATH)return "#"+k;if(!k)return "/";const x=find(k);if(x)return "/"+x.s.u+"/"+x.m.u;const s=S.find(y=>y.id===k);return s?"/"+s.u:"/"}
-function keyFromPath(){const p=location.pathname.split("/").filter(Boolean);const s=S.find(y=>y.u===p[0]);if(!s)return "";if(!p[1])return s.id;const m=s.mods.find(y=>y.u===p[1]);return m?s.id+"-"+m.id:s.id}
+function link(k){if(/^glossary(\/|$)/.test(k))return (PATH?"/":"#")+k;if(!PATH)return "#"+k;if(!k)return "/";const x=find(k);if(x)return "/"+x.s.u+"/"+x.m.u;const s=S.find(y=>y.id===k);return s?"/"+s.u:"/"}
+function keyFromPath(){const p=location.pathname.split("/").filter(Boolean);if(p[0]==="glossary")return p[1]?"glossary/"+p[1]:"glossary";const s=S.find(y=>y.u===p[0]);if(!s)return "";if(!p[1])return s.id;const m=s.mods.find(y=>y.u===p[1]);return m?s.id+"-"+m.id:s.id}
 function go(k){if(PATH){if(link(k)!==location.pathname)history.pushState(null,"",link(k));route()}else if(location.hash.slice(1)===k)route();else location.hash=k}
 
 function home(){
@@ -800,11 +979,15 @@ const TOOLS={
  retire:()=>`<div class="tool sec"><h3>Try it yourself: the cost of starting late</h3><div class="ins">${inp('r-m','Saved each month ($)',300,25)}${inp('r-r','Yearly return (%)',7)}${inp('r-a','Starting age',25,1)}${inp('r-e','Retirement age',65,1)}</div><div class="out" id="o-retire"></div></div>`,
  bond:()=>`<div class="tool sec"><h3>Try it yourself: when rates move</h3><div class="ins">${inp('bd-c','Your bond pays (%)',3,.25)}${inp('bd-y','New bonds now pay (%)',5,.25)}</div><div class="out" id="o-bond"></div></div>`,
  recover:()=>`<div class="tool sec"><h3>Try it yourself: climbing back from a loss</h3><div class="ins">${inp('lr-d','Market drop (%)',50,5)}${inp('lr-r','Yearly return afterward (%)',7)}</div><div class="out" id="o-recover"></div></div>`,
- fees:()=>`<div class="tool sec"><h3>Try it yourself: what a fee really costs</h3><div class="ins">${inp('f-a','Amount invested ($)',10000,1000)}${inp('f-r','Yearly return before fees (%)',7)}${inp('f-y','Years',30,1)}${inp('f-l','Low fee (%)',0.05,.05)}${inp('f-h','High fee (%)',1,.05)}</div><div class="out" id="o-fees"></div></div>`
+ fees:()=>`<div class="tool sec"><h3>Try it yourself: what a fee really costs</h3><div class="ins">${inp('f-a','Amount invested ($)',10000,1000)}${inp('f-r','Yearly return before fees (%)',7)}${inp('f-y','Years',30,1)}${inp('f-l','Low fee (%)',0.05,.05)}${inp('f-h','High fee (%)',1,.05)}</div><div class="out" id="o-fees"></div></div>`,
+ infl:()=>`<div class="tool sec"><h3>Try it yourself: what inflation does to a dollar</h3><div class="ins">${inp('i-a','Amount today ($)',100,10)}${inp('i-r','Inflation per year (%)',3,.5)}${inp('i-y','Years',20,1)}</div><div class="out" id="o-infl"></div></div>`,
+ util:()=>`<div class="tool sec"><h3>Try it yourself: your credit utilization</h3><div class="ins">${inp('u-l','Total card limits ($)',10000,500)}${inp('u-b','Balance on your statements ($)',4500,100)}</div><div class="out" id="o-util"></div></div>`,
+ pe:()=>`<div class="tool sec"><h3>Try it yourself: compare two P/E ratios</h3><div class="ins">${inp('pe-ap','Stock A price ($)',300,1)}${inp('pe-ae','Stock A profit per share ($)',15,.5)}${inp('pe-ag','Stock A profit growth (%/yr)',5,1)}${inp('pe-bp','Stock B price ($)',40,1)}${inp('pe-be','Stock B profit per share ($)',1,.5)}${inp('pe-bg','Stock B profit growth (%/yr)',25,1)}</div><div class="out" id="o-pe"></div></div>`,
+ loan:()=>`<div class="tool sec"><h3>Try it yourself: a loan's money, from birth to payoff</h3><div class="ins">${inp('ln-a','Loan amount ($)',300000,10000)}${inp('ln-r','Interest rate (%)',6.5,.25)}${inp('ln-y','Years',30,1)}</div><div class="out" id="o-loan"></div></div>`
 };
 const val=id=>parseFloat(document.getElementById(id)?.value);
 function calc(){
-  calcMore();
+  calcMore();calcMore2();
   const o=document.getElementById('o-lbo');
   if(o){const E0=val('l-e'),M0=val('l-m'),dp=val('l-d')/100,g=val('l-g')/100,M1=val('l-x'),n=val('l-n'),pay=val('l-p')/100;
     if([E0,M0,dp,g,M1,n,pay].some(isNaN)||n<=0||E0<=0||dp>=1){o.innerHTML='<p class="why">Check the values: years and EBITDA must be above zero, and the debt share below 100%.</p>'}else{
@@ -860,6 +1043,38 @@ function calcMore(){
     o.innerHTML=`<div class="big"><div><b>${usd(L)}</b><span>With a ${fmt(lo*100,2)}% fee</span></div><div><b>${usd(H)}</b><span>With a ${fmt(hi*100,2)}% fee</span></div></div>${bars([[`${fmt(lo*100,2)}% fee`,L],[`${fmt(hi*100,2)}% fee`,H],['Lost to fees',gap,true]],usd)}<p class="why">A 1% fee sounds tiny, but it's taken every year from a growing pile, so over decades it eats ${fmt(gap/Math.max(L,H)*100,0)}% of what you'd have had. Double the years and watch the gap grow faster than the money.</p>`}}
 }
 
+// Four more calculators (inflation, credit utilization, P/E, money created by a loan).
+function calcMore2(){
+  let o=document.getElementById('o-infl');
+  if(o){const A=val('i-a'),r=val('i-r')/100,y=val('i-y');
+    if([A,r,y].some(isNaN)||A<=0||y<=0||r<=-1)bad(o,'Amount and years must be above zero.');else{
+    const pw=A/(1+r)**y,pr=A*(1+r)**y;
+    const sc=[2,3,5,8].map(p=>[`${p}% a year`,A/(1+p/100)**y]);
+    const why=r>0?`At ${fmt(r*100)}% a year, prices double about every ${fmt(Math.log(2)/Math.log(1+r),0)} years. That's why the Fed aims for a low, steady 2%, and why cash left idle quietly shrinks.`:`With zero or falling prices, money keeps or gains value, but deflation brings its own problems: people delay spending and debts get heavier.`;
+    o.innerHTML=`<div class="big"><div><b>${usd(pw)}</b><span>What ${usd(A)} buys in ${fmt(y,0)} years, in today's money</span></div><div><b>${usd(pr)}</b><span>What costs ${usd(A)} today will cost</span></div></div><p class="lbl">Buying power after ${fmt(y,0)} years</p>${bars(sc,usd)}<p class="why">${why}</p>`}}
+  o=document.getElementById('o-util');
+  if(o){const L=val('u-l'),B=val('u-b');
+    if([L,B].some(isNaN)||L<=0||B<0)bad(o,'Limits must be above zero and the balance zero or more.');else{
+    const u=B/L*100,to30=Math.max(0,B-.3*L),to10=Math.max(0,B-.1*L);
+    const sc=[['Now',u],[`Pay ${usd(Math.min(B,1000))} early`,Math.max(0,B-1000)/L*100],[`Pay ${usd(Math.min(B,2000))} early`,Math.max(0,B-2000)/L*100]];
+    o.innerHTML=`<div class="big"><div><b>${fmt(u,0)}%</b><span>Your utilization</span></div><div><b>${to30?usd(to30):'✓'}</b><span>${to30?'Pay before the statement to get under 30%':'Already under 30%'}</span></div></div>${bars(sc,v=>fmt(v,0)+'%')}<p class="why">Utilization is usually measured on the balance your card reports, often the statement balance, so paying part of it before the statement date lowers it even if you always pay in full. A common rule of thumb is to stay under 30%${to10?`; getting under 10% would take paying ${usd(to10)} early`:''}.</p>`}}
+  o=document.getElementById('o-pe');
+  if(o){const ap=val('pe-ap'),ae=val('pe-ae'),ag=val('pe-ag')/100,bp=val('pe-bp'),be=val('pe-be'),bg=val('pe-bg')/100;
+    if([ap,ae,ag,bp,be,bg].some(isNaN)||ap<=0||bp<=0||ag<=-1||bg<=-1)bad(o,'Prices must be above zero.');
+    else if(ae<=0||be<=0)bad(o,'P/E only works when profits are positive; a company that is losing money has no meaningful P/E.');else{
+    const pa=ap/ae,pb=bp/be,fa=ap/(ae*(1+ag)**5),fb=bp/(be*(1+bg)**5);
+    const hi=pa>=pb?['A',pa,fa,ag]:['B',pb,fb,bg];
+    o.innerHTML=`<div class="big"><div><b>${fmt(pa)}x</b><span>Stock A's P/E</span></div><div><b>${fmt(pb)}x</b><span>Stock B's P/E</span></div></div><p class="lbl">P/E today vs. in 5 years at today's price</p>${bars([['A today',pa],['A in 5 years',fa,true],['B today',pb],['B in 5 years',fb,true]],v=>fmt(v)+'x')}<p class="why">Stock ${hi[0]} looks more expensive today at ${fmt(hi[1])}x. But if its profits really grow ${fmt(hi[3]*100,0)}% a year, its P/E at today's price falls to ${fmt(hi[2])}x in five years. A high P/E is a bet on growth: if the growth doesn't come, the price usually has to fall instead.</p>`}}
+  o=document.getElementById('o-loan');
+  if(o){const A=val('ln-a'),r=val('ln-r')/100,y=val('ln-y');
+    if([A,r,y].some(isNaN)||A<=0||y<=0||r<0)bad(o,'Amount and years must be above zero, and the rate zero or more.');else{
+    const i=r/12,n=Math.round(y*12),pmt=i?A*i/(1-(1+i)**-n):A/n;
+    const bal=t=>{const k=Math.min(n,Math.round(t*12));return Math.max(0,i?A*(1+i)**k-pmt*((1+i)**k-1)/i:A-pmt*k)};
+    const marks=[...new Set([5,10,20].filter(t=>t<y).concat([y]))];
+    const sc=[['Day one',A],...marks.map(t=>[`After ${fmt(t,0)} years`,bal(t)])];
+    o.innerHTML=`<div class="big"><div><b>+${usd(A)}</b><span>New money created when the loan is made</span></div><div><b>${usd(pmt)}</b><span>Monthly payment</span></div></div><p class="lbl">How much of that money still exists</p>${bars(sc,usd)}<p class="why">The deposit appears the moment the loan is approved. Each payment shrinks the balance and that money disappears again, slowly at first, because early payments are mostly interest. Total interest over the loan: ${usd(pmt*n-A)}.</p>`}}
+}
+
 function lesson(x){
   const {s,m,key}=x;
   app.innerHTML=`<article class="lesson"><div class="wrap narrow">
@@ -871,6 +1086,7 @@ function lesson(x){
   ${m.tool?TOOLS[m.tool]():''}
   <div class="duo sec"><div class="box"><p class="lbl">Common misconception</p><p>${m.yanilgi}</p></div><div class="box links"><p class="lbl">How it connects</p>${m.bag.map(([k,w])=>{const y=find(k);return y?`<a href="${link(k)}">${y.m.t} <small>${y.s.name}</small><span>${w}</span></a>`:''}).join('')}</div></div>
   <div class="idea sec"><p class="lbl">The idea to remember</p><p>${m.fikir}</p></div>
+  <div class="sec"><p class="lbl">Key terms</p>${termsHTML(m.k)}</div>
   <div class="quiz sec"><p class="lbl">Got it?</p><div id="q-${key}">${quizHTML(key,m)}</div></div>
   <div class="think sec"><div><p class="lbl">Think about it</p><p>${m.dusun}</p></div><button class="btn ghost" type="button" data-discuss="${key}">Discuss with AI</button></div>
   <div class="pager" id="pg">${pagerHTML(x)}</div>
@@ -891,7 +1107,7 @@ const AI_CONFIG={endpoint:document.querySelector('meta[name="fa-api"]')?.content
 const GC_CODE="understandfinance";
 const GC_ON=!!GC_CODE&&!!AI_CONFIG.endpoint;
 function gcCount(path,title,event){if(!GC_ON||!window.goatcounter||!window.goatcounter.count)return;try{window.goatcounter.count({path,title,event:!!event})}catch(e){}}
-function gcPage(){const h=keyFromPath(),x=find(h),s=S.find(y=>y.id===h);gcCount(location.pathname,x?x.m.t:s?s.name:"Home")}
+function gcPage(){const t=document.title.replace(/ \| Understand Finance$/,"");gcCount(location.pathname,t==="Understand Finance"?"Home":t)}
 if(GC_ON){window.goatcounter={no_onload:true};const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://"+GC_CODE+".goatcounter.com/count";g.onload=gcPage;document.head.appendChild(g)}
 const CH=[];let ctxKey='',ctxOff=false,busy=null,SUGC=[];
 const activeCtx=()=>ctxOff?'':ctxKey;
@@ -972,13 +1188,16 @@ function route(){
   if(PATH&&hh&&(find(hh)||S.some(y=>y.id===hh))){history.replaceState(null,"","/");}
   const h=PATH?keyFromPath():hh,[sid,...r]=h.split('-'),s=S.find(x=>x.id===sid);
   closeRes();
-  const x=s&&r.length?find(h):null;
+  const gk=/^glossary(\/|$)/.test(h),x=!gk&&s&&r.length?find(h):null;
   ctxKey=x?x.key:'';ctxOff=false;
-  if(x)lesson(x);
+  let gt='';
+  if(gk){const g=glossary(h.slice(9));gt=g?g.t:'Glossary'}
+  else if(x)lesson(x);
   else if(s)track(s);
   else home();
+  document.querySelectorAll('#nav a').forEach((a,i)=>a.classList.toggle('on',gk?i===1:i===0));
   drawCtx();
-  if(PATH)document.title=x?x.m.t+' | Understand Finance':s?s.name+' | Understand Finance':'Understand Finance';
+  if(PATH)document.title=gt?gt+' | Understand Finance':x?x.m.t+' | Understand Finance':s?s.name+' | Understand Finance':'Understand Finance';
   gcPage();
   if(hh==='asistan'){history.replaceState(null,'',location.pathname+location.search);openChat()}
   window.scrollTo(0,0);
@@ -989,8 +1208,8 @@ document.addEventListener('input',e=>{
   if(e.target.matches('[data-search]')){
     const q=e.target,res=q.nextElementSibling,v=q.value.trim().toLocaleLowerCase('en');
     if(v.length<2){res.classList.remove('open');res.innerHTML='';return}
-    const hits=ALL.filter(x=>x.txt.includes(v)).slice(0,8);
-    res.innerHTML=hits.length?hits.map(x=>`<a href="${link(x.key)}">${x.m.t}<small>${x.s.name} · ${x.m.soru}</small></a>`).join(''):`<a href="#" data-askq="${esc(q.value.trim())}">Not found in the lessons<small>Ask the AI: "${esc(q.value.trim())}" ›</small></a>`;
+    const gh=GL.filter(y=>y.t.toLowerCase().includes(v)).slice(0,3),hits=ALL.filter(x=>x.txt.includes(v)).slice(0,8-gh.length);
+    res.innerHTML=(gh.length||hits.length)?gh.map(y=>`<a href="${link('glossary/'+y.u)}">${y.t}<small>Glossary · ${firstSentence(y.d)}</small></a>`).join('')+hits.map(x=>`<a href="${link(x.key)}">${x.m.t}<small>${x.s.name} · ${x.m.soru}</small></a>`).join(''):`<a href="#" data-askq="${esc(q.value.trim())}">Not found in the lessons<small>Ask the AI: "${esc(q.value.trim())}" ›</small></a>`;
     res.classList.add('open');
   }
   if(e.target.matches('.ins input'))calc();
@@ -1005,6 +1224,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('chat-open')&&!e.target.matches('[data-search]'))closeChat();
 });
 document.addEventListener('click',e=>{
+  const jp=e.target.closest('[data-jump]');
+  if(jp){e.preventDefault();document.getElementById(jp.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}
   const rl=e.target.closest('.res a');
   if(rl){const aq=rl.dataset.askq;if(aq!=null){e.preventDefault();openChat(aq)}for(const i of document.querySelectorAll('[data-search]'))i.value='';closeRes();return}
   if(e.target.closest('[data-open-chat]')){openChat();return}
@@ -1030,7 +1251,7 @@ window.addEventListener('hashchange',route);
 let lastY=0;window.addEventListener('scroll',()=>{const y=window.scrollY,end=innerHeight+y>=document.documentElement.scrollHeight-40;document.body.classList.toggle('fab-away',y>lastY&&y>160&&!end);lastY=y},{passive:true});
 if(PATH){
   window.addEventListener('popstate',route);
-  for(const a of document.querySelectorAll('.logo,#nav a'))a.setAttribute('href','/');
+  for(const a of document.querySelectorAll('.logo,#nav a'))a.setAttribute('href',a.getAttribute('href')==='#glossary'?'/glossary':'/');
   // Links to our own pages change the page without reloading it.
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;

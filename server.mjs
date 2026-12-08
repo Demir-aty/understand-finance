@@ -56,7 +56,13 @@ function buildPages() {
   const src = PAGE_HTML.match(/const S=(\[[\s\S]*?\n\]);/);
   if (!src) throw new Error("Lesson data (const S=[...]) not found in index.html");
   const S = new Function("return " + src[1])();
-  const all = S.flatMap(s => s.mods.map(m => ({ s, m, path: `/${s.u}/${m.u}` })));
+  const gsrc = PAGE_HTML.match(/const G=(\{[\s\S]*?\n\});/);
+  if (!gsrc) throw new Error("Glossary (const G={...}) not found in index.html");
+  const G = new Function("return " + gsrc[1])();
+  // Same rule as gslug() in index.html.
+  const gslug = t => t.toLowerCase().replace(/['’]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const termLinks = list => `<ul>${list.map(t => `<li><a href="/glossary/${gslug(t)}">${escHtml(t)}</a></li>`).join("")}</ul>`;
+  const all =S.flatMap(s => s.mods.map(m => ({ s, m, path: `/${s.u}/${m.u}` })));
   const byKey = new Map(all.map(x => [`${x.s.id}-${x.m.id}`, x]));
   const pages = new Map();
   pages.set("/", {
@@ -82,11 +88,29 @@ function buildPages() {
 <h2>The main idea</h2><p>${escHtml(m.fikir)}</p>
 <h2>Common misconception</h2><p>${escHtml(m.yanilgi)}</p>
 <h2>Think about it</h2><p>${escHtml(m.dusun)}</p>
-<h2>Key terms</h2><ul>${m.k.map(k => `<li>${escHtml(k)}</li>`).join("")}</ul>
+<h2>Key terms</h2>${termLinks(m.k)}
 ${links.length ? `<h2>How it connects</h2><ul>${links.map(y => `<li><a href="${y.path}">${escHtml(y.m.t)}</a></li>`).join("")}</ul>` : ""}
 ${next ? `<p>Next lesson: <a href="${next.path}">${escHtml(next.m.t)}</a></p>` : ""}</article>`,
     });
   });
+  const terms = Object.keys(G).sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+  const firstSentence = d => d.split(/(?<=[.!?])\s/)[0];
+  pages.set("/glossary", {
+    path: "/glossary", title: `Finance glossary: ${terms.length} terms in plain English | Understand Finance`,
+    desc: `${terms.length} finance terms, from compound interest to the Sharpe ratio, each explained in plain English and linked to a short lesson.`,
+    body: `<p><a href="/">All topics</a></p><h1>Glossary</h1><ul>${terms.map(t =>
+      `<li><a href="/glossary/${gslug(t)}">${escHtml(t)}</a>: ${escHtml(firstSentence(G[t]))}</li>`).join("")}</ul>`,
+  });
+  for (const t of terms) {
+    const lessons = all.filter(x => x.m.k.includes(t));
+    const rel = [...new Set(lessons.flatMap(x => x.m.k))].filter(y => y !== t).slice(0, 8);
+    pages.set(`/glossary/${gslug(t)}`, {
+      path: `/glossary/${gslug(t)}`, title: `${t}, explained simply | Understand Finance`, desc: clip(G[t]),
+      body: `<p><a href="/">Topics</a> › <a href="/glossary">Glossary</a></p><article><h1>${escHtml(t)}</h1><p>${escHtml(G[t])}</p>
+<h2>Learn it in a lesson</h2><ul>${lessons.map(x => `<li><a href="${x.path}">${escHtml(x.m.t)}</a> (${escHtml(x.s.name)})</li>`).join("")}</ul>
+${rel.length ? `<h2>Related terms</h2>${termLinks(rel)}` : ""}</article>`,
+    });
+  }
   return pages;
 }
 const PAGES = buildPages();
